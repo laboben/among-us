@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr" class="dark">
 <head>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#05070e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <style>
+        .cb-sym{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;font-size:11px;font-weight:900;color:#05070e;line-height:1}
+        @media print{body>*:not(#print-sheet){display:none!important}#print-sheet{position:static!important;overflow:visible!important}.no-print{display:none!important}}
+    </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Among Us IRL - Multijoueur Temps Réel</title>
@@ -15,7 +24,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <!-- html5-qrcode pour le scan caméra des QR Codes -->
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-1\/2{left:50%}.right-3{right:.75rem}.top-3{top:.75rem}.top-4{top:1rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem;margin-bottom:.25rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-20{height:5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-8{height:2rem}.h-full{height:100%}.max-h-40{max-height:10rem}.max-h-48{max-height:12rem}.max-h-60{max-height:15rem}.max-h-64{max-height:16rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-20{width:5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-8{width:2rem}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-28{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-28{--tw-translate-y:-7rem}.scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.scale-110,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes float{0%,to{transform:translateY(0)}50%{transform:translateY(-8px)}}.animate-float{animation:float 5s ease-in-out infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes siren{0%,to{box-shadow:inset 0 0 0 rgba(255,46,76,0)}50%{box-shadow:inset 0 0 80px rgba(255,46,76,.55)}}.animate-siren{animation:siren 1s ease-in-out infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-crewmate{--tw-border-opacity:1;border-color:rgb(0 229 255/var(--tw-border-opacity,1))}.border-crewmate\/30{border-color:rgba(0,229,255,.3)}.border-crewmate\/40{border-color:rgba(0,229,255,.4)}.border-crewmate\/50{border-color:rgba(0,229,255,.5)}.border-crewmate\/60{border-color:rgba(0,229,255,.6)}.border-impostor{--tw-border-opacity:1;border-color:rgb(255 46 76/var(--tw-border-opacity,1))}.border-impostor\/30{border-color:rgba(255,46,76,.3)}.border-impostor\/40{border-color:rgba(255,46,76,.4)}.border-impostor\/50{border-color:rgba(255,46,76,.5)}.border-impostor\/60{border-color:rgba(255,46,76,.6)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/70{border-color:rgba(51,65,85,.7)}.border-task{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.border-task\/60{border-color:rgba(34,197,94,.6)}.border-transparent{border-color:transparent}.border-warn{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/40{border-color:hsla(0,0%,100%,.4)}.border-t-transparent{border-top-color:transparent}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-crewmate{--tw-bg-opacity:1;background-color:rgb(0 229 255/var(--tw-bg-opacity,1))}.bg-crewmate\/15{background-color:rgba(0,229,255,.15)}.bg-crewmate\/20{background-color:rgba(0,229,255,.2)}.bg-impostor{--tw-bg-opacity:1;background-color:rgb(255 46 76/var(--tw-bg-opacity,1))}.bg-impostor\/20{background-color:rgba(255,46,76,.2)}.bg-impostor\/25{background-color:rgba(255,46,76,.25)}.bg-space-800{--tw-bg-opacity:1;background-color:rgb(19 26 51/var(--tw-bg-opacity,1))}.bg-space-950{--tw-bg-opacity:1;background-color:rgb(5 7 14/var(--tw-bg-opacity,1))}.bg-space-950\/70{background-color:rgba(5,7,14,.7)}.bg-space-950\/80{background-color:rgba(5,7,14,.8)}.bg-space-950\/90{background-color:rgba(5,7,14,.9)}.bg-space-950\/95{background-color:rgba(5,7,14,.95)}.bg-task{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-task\/20{background-color:rgba(34,197,94,.2)}.bg-warn\/20{background-color:rgba(245,158,11,.2)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-crewmate{--tw-gradient-from:#00e5ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(0,229,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-impostor{--tw-gradient-from:#ff2e4c var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,46,76,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-task{--tw-gradient-from:#22c55e var(--tw-gradient-from-position);--tw-gradient-to:rgba(34,197,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-1\.5{padding:.375rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pr-1{padding-right:.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-space{font-family:Orbitron,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.not-italic{font-style:normal}.leading-none{line-height:1}.leading-snug{line-height:1.375}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-crewmate{--tw-text-opacity:1;color:rgb(0 229 255/var(--tw-text-opacity,1))}.text-impostor{--tw-text-opacity:1;color:rgb(255 46 76/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-space-950{--tw-text-opacity:1;color:rgb(5 7 14/var(--tw-text-opacity,1))}.text-task{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-warn{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.opacity-0{opacity:0}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow-\[0_0_8px_rgba\(0\2c 229\2c 255\2c 0\.6\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_8px_rgba\(0\2c 229\2c 255\2c 0\.6\)\]{--tw-drop-shadow:drop-shadow(0 0 8px rgba(0,229,255,.6))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:bg-impostor\/30:hover{background-color:rgba(255,46,76,.3)}.hover\:bg-space-700:hover{--tw-bg-opacity:1;background-color:rgb(30 40 77/var(--tw-bg-opacity,1))}.hover\:text-crewmate:hover{--tw-text-opacity:1;color:rgb(0 229 255/var(--tw-text-opacity,1))}.hover\:text-impostor:hover{--tw-text-opacity:1;color:rgb(255 46 76/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-crewmate:focus{--tw-border-opacity:1;border-color:rgb(0 229 255/var(--tw-border-opacity,1))}.focus\:border-task:focus{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9}.active\:scale-90:active,.active\:scale-95:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-60:disabled{opacity:.6}</style>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-1{left:.25rem}.left-1\/2{left:50%}.right-3{right:.75rem}.top-3{top:.75rem}.top-4{top:1rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[70\]{z-index:70}.z-\[80\]{z-index:80}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem;margin-bottom:.25rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mr-1{margin-right:.25rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-24{height:6rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-8{height:2rem}.h-full{height:100%}.max-h-40{max-height:10rem}.max-h-48{max-height:12rem}.max-h-60{max-height:15rem}.max-h-64{max-height:16rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-8{width:2rem}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-28{--tw-translate-y:-7rem}.-translate-y-28,.scale-110{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes float{0%,to{transform:translateY(0)}50%{transform:translateY(-8px)}}.animate-float{animation:float 5s ease-in-out infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes siren{0%,to{box-shadow:inset 0 0 0 rgba(255,46,76,0)}50%{box-shadow:inset 0 0 80px rgba(255,46,76,.55)}}.animate-siren{animation:siren 1s ease-in-out infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-crewmate{--tw-border-opacity:1;border-color:rgb(0 229 255/var(--tw-border-opacity,1))}.border-crewmate\/30{border-color:rgba(0,229,255,.3)}.border-crewmate\/40{border-color:rgba(0,229,255,.4)}.border-crewmate\/50{border-color:rgba(0,229,255,.5)}.border-crewmate\/60{border-color:rgba(0,229,255,.6)}.border-impostor{--tw-border-opacity:1;border-color:rgb(255 46 76/var(--tw-border-opacity,1))}.border-impostor\/30{border-color:rgba(255,46,76,.3)}.border-impostor\/40{border-color:rgba(255,46,76,.4)}.border-impostor\/50{border-color:rgba(255,46,76,.5)}.border-impostor\/60{border-color:rgba(255,46,76,.6)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/70{border-color:rgba(51,65,85,.7)}.border-task{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.border-task\/60{border-color:rgba(34,197,94,.6)}.border-transparent{border-color:transparent}.border-warn{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/40{border-color:hsla(0,0%,100%,.4)}.border-t-transparent{border-top-color:transparent}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-crewmate{--tw-bg-opacity:1;background-color:rgb(0 229 255/var(--tw-bg-opacity,1))}.bg-crewmate\/15{background-color:rgba(0,229,255,.15)}.bg-crewmate\/20{background-color:rgba(0,229,255,.2)}.bg-impostor{--tw-bg-opacity:1;background-color:rgb(255 46 76/var(--tw-bg-opacity,1))}.bg-impostor\/20{background-color:rgba(255,46,76,.2)}.bg-impostor\/25{background-color:rgba(255,46,76,.25)}.bg-space-800{--tw-bg-opacity:1;background-color:rgb(19 26 51/var(--tw-bg-opacity,1))}.bg-space-950{--tw-bg-opacity:1;background-color:rgb(5 7 14/var(--tw-bg-opacity,1))}.bg-space-950\/70{background-color:rgba(5,7,14,.7)}.bg-space-950\/80{background-color:rgba(5,7,14,.8)}.bg-space-950\/90{background-color:rgba(5,7,14,.9)}.bg-space-950\/95{background-color:rgba(5,7,14,.95)}.bg-task{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-task\/20{background-color:rgba(34,197,94,.2)}.bg-warn{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-warn\/20{background-color:rgba(245,158,11,.2)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-crewmate{--tw-gradient-from:#00e5ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(0,229,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-impostor{--tw-gradient-from:#ff2e4c var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,46,76,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-task{--tw-gradient-from:#22c55e var(--tw-gradient-from-position);--tw-gradient-to:rgba(34,197,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.p-0{padding:0}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pr-1{padding-right:.25rem}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-space{font-family:Orbitron,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.not-italic{font-style:normal}.leading-5{line-height:1.25rem}.leading-none{line-height:1}.leading-snug{line-height:1.375}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-crewmate{--tw-text-opacity:1;color:rgb(0 229 255/var(--tw-text-opacity,1))}.text-impostor{--tw-text-opacity:1;color:rgb(255 46 76/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-space-950{--tw-text-opacity:1;color:rgb(5 7 14/var(--tw-text-opacity,1))}.text-task{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-warn{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.opacity-0{opacity:0}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow-\[0_0_8px_rgba\(0\2c 229\2c 255\2c 0\.6\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_8px_rgba\(0\2c 229\2c 255\2c 0\.6\)\]{--tw-drop-shadow:drop-shadow(0 0 8px rgba(0,229,255,.6))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:bg-impostor\/30:hover{background-color:rgba(255,46,76,.3)}.hover\:bg-space-700:hover{--tw-bg-opacity:1;background-color:rgb(30 40 77/var(--tw-bg-opacity,1))}.hover\:text-crewmate:hover{--tw-text-opacity:1;color:rgb(0 229 255/var(--tw-text-opacity,1))}.hover\:text-impostor:hover{--tw-text-opacity:1;color:rgb(255 46 76/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-crewmate:focus{--tw-border-opacity:1;border-color:rgb(0 229 255/var(--tw-border-opacity,1))}.focus\:border-task:focus{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9}.active\:scale-90:active,.active\:scale-95:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}</style>
     <style>
         body {
             background-color: #05070e;
@@ -549,6 +558,9 @@
 
         const DEFAULT_TASKS = [
             { id: 'T-POMPES', title: 'Faire 10 pompes (Salon)' },
+            { id: 'APP-SIMON', title: 'Mémoriser la séquence', zone: 'Téléphone', game: 'simon' },
+            { id: 'APP-QUIZ', title: 'Répondre au quiz', zone: 'Téléphone', game: 'quiz' },
+            { id: 'APP-CALC', title: 'Calcul mental express', zone: 'Téléphone', game: 'calcul' },
             { id: 'T-EAU001', title: 'Boire un verre d’eau (Cuisine)' },
             { id: 'T-ROUGE1', title: 'Trouver un objet rouge' },
             { id: 'T-EQUILB', title: 'Rester 10s en équilibre sur 1 pied' },
@@ -867,6 +879,12 @@
                 secretsMap = {};
                 if (snap.docs) snap.forEach(d => { secretsMap[d.id] = d.data(); });
                 else if (snap.exists()) secretsMap[snap.id] = snap.data();
+                if (isHost) Object.entries(secretsMap).forEach(([u, x]) => {
+                    if (x.invTarget && !x.invResult && secretsMap[x.invTarget] && !invHandled.has(u + x.invTarget)) {
+                        invHandled.add(u + x.invTarget);
+                        updateDoc(secretRef(currentRoomCode, u), { invResult: { uid: x.invTarget, imp: secretsMap[x.invTarget].role === 'impostor' } }).catch(() => {});
+                    }
+                });
                 renderCurrentState();
             };
             unsubscribeSecrets = onSnapshot(isHost ? secretsCol(code) : secretRef(code, currentUser.uid), onSecrets, (err) => console.error('Secrets error:', err));
@@ -895,7 +913,7 @@
                 impPanelOpen = false;
                 lastStatus = roomData.status;
             }
-            if (roomData.status !== 'meeting') { clearInterval(meetingInterval); clearTimeout(earlyEndTimer); }
+            if (roomData.status !== 'meeting') { clearInterval(meetingInterval); clearTimeout(earlyEndTimer); stopChat(); } else startChat();
             if (roomData.status !== 'playing') ending = false;
 
             // Alerte sabotage visuelle
@@ -919,6 +937,7 @@
         // --- Rendu du Lobby ---
         let lastQrRoomRendered = '';
         function renderLobby(players) {
+            extraSettingsUI();
             document.getElementById('lobby-room-code').textContent = roomData.code;
             document.getElementById('lobby-player-count').textContent = players.length;
 
@@ -957,7 +976,7 @@
                 document.getElementById('cfg-tasks-list').innerHTML = catalog.map((t, i) => `
                     <li class="flex items-center justify-between bg-space-950/70 border border-slate-700 rounded-xl px-3 py-2 gap-2">
                         <div class="min-w-0">
-                            <p class="text-xs font-semibold text-white truncate">${escapeHtml(t.title)}${t.zone ? ' · 📍' + escapeHtml(t.zone) : ''}</p>
+                            <p class="text-xs font-semibold text-white truncate">${escapeHtml(t.title)}${t.zone ? ' · 📍' + escapeHtml(t.zone) : ''}${t.game ? ' · 📱' : ''}</p>
                             <p class="text-[10px] font-mono text-crewmate">${escapeHtml(t.id)}</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -1000,13 +1019,15 @@
         document.getElementById('new-task-title').placeholder = 'Mission @Zone (ex : 10 pompes @Salon)';
         window.addRoomTask = async () => {
             const input = document.getElementById('new-task-title');
-            const raw = input.value.trim();
+            let raw = input.value.trim();
+            const gm = raw.match(/#(simon|quiz|calcul)\b/i);
+            if (gm) raw = raw.replace(gm[0], '').trim();
             if (!raw) return;
             const zm = raw.match(/^(.*?)\s*@\s*(.+)$/);
             const title = zm ? zm[1] : raw, zone = zm ? zm[2].trim().slice(0, 20) : '';
             if (!title) return;
             const id = 'T-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-            const catalog = [...(roomData.tasksCatalog || []), { id, title, zone }];
+            const catalog = [...(roomData.tasksCatalog || []), { id, title, zone, ...(gm ? { game: gm[1].toLowerCase() } : {}) }];
             await updateDoc(roomRef(currentRoomCode), { tasksCatalog: catalog });
             input.value = '';
             playSound('click');
@@ -1066,17 +1087,21 @@
             const impCount = Math.min(roomData.settings.impostorCount, Math.max(1, players.length - 2));
             const impIds = shuffle(players).slice(0, impCount).map(p => p.uid);
             const tpp = Math.min(roomData.settings.tasksPerPlayer, catalog.length);
+            const rs = roomData.settings?.roles || {};
+            const crewPool = shuffle(players.filter(p => !impIds.includes(p.uid)));
+            const special = {};
+            ['engineer', 'detective', 'guardian'].forEach(r => { if (rs[r] && crewPool.length) special[crewPool.pop().uid] = r; });
             const batch = writeBatch(db);
             all.filter(p => !players.includes(p)).forEach(p => { batch.delete(playerRef(currentRoomCode, p.uid)); batch.delete(secretRef(currentRoomCode, p.uid)); });
             for (const p of players) {
                 const isImp = impIds.includes(p.uid);
                 const assigned = pickTasks(catalog, tpp).map(t => t.id);
-                batch.set(secretRef(currentRoomCode, p.uid), { role: isImp ? 'impostor' : 'crewmate', tasks: assigned, completedTasks: [], allies: isImp ? impIds.filter(u => u !== p.uid) : [], lastKillAt: 0 });
-                batch.update(playerRef(currentRoomCode, p.uid), { alive: true, taskTotal: isImp ? 0 : assigned.length, taskDone: 0 });
+                batch.set(secretRef(currentRoomCode, p.uid), { role: isImp ? 'impostor' : 'crewmate', special: special[p.uid] || null, abilityUsed: false, kills: [], tasks: assigned, completedTasks: [], allies: isImp ? impIds.filter(u => u !== p.uid) : [], lastKillAt: 0 });
+                batch.update(playerRef(currentRoomCode, p.uid), { alive: true, diedAt: null, meetingsUsed: 0, taskTotal: isImp ? 0 : assigned.length, taskDone: 0 });
             }
             batch.update(roomRef(currentRoomCode), {
                 status: 'playing', lastMeetingEnd: serverTimestamp(), sabotageActive: false, sabotageFixers: {}, lastSabotage: null,
-                unreportedBodies: 0, votes: {}, winner: null, winReason: '', finalRoles: {}
+                unreportedBodies: 0, votes: {}, winner: null, winReason: '', finalRoles: {}, stats: null, log: [], shield: null, meetingId: 0
             });
             await batch.commit();
         };
@@ -1100,14 +1125,16 @@
             document.getElementById('ghost-banner').classList.toggle('hidden', me.alive);
             document.getElementById('impostor-actions-panel').classList.toggle('hidden', !(isImp && me.alive && impPanelOpen));
             document.getElementById('host-in-game-controls').classList.toggle('hidden', !isHost);
+            renderSpecialPanel(me);
+            renderSpectator(me, players);
 
             // Rôle secret
             const badge = document.getElementById('my-role-badge');
-            badge.textContent = isImp ? 'IMPOSTEUR' : 'ÉQUIPIER';
+            badge.textContent = isImp ? 'IMPOSTEUR' : (SPECIALS[me.special]?.label || 'ÉQUIPIER');
             badge.className = `inline-block px-4 py-1 rounded-full font-space font-black text-base tracking-widest uppercase mb-1 ${isImp ? 'bg-impostor/20 text-impostor border border-impostor' : 'bg-crewmate/20 text-crewmate border border-crewmate'}`;
             document.getElementById('my-role-desc').textContent = isImp
                 ? 'Élimine les équipiers discrètement et sabote le vaisseau !'
-                : 'Accomplis tes missions IRL et démasque les Imposteurs.';
+                : (SPECIALS[me.special]?.desc || 'Accomplis tes missions IRL et démasque les Imposteurs.');
 
             const alliesEl = document.getElementById('my-impostor-allies');
             if (isImp) {
@@ -1127,7 +1154,7 @@
                 return `
                     <li class="flex items-center justify-between bg-space-950/70 border ${done ? 'border-task/60' : 'border-slate-700'} rounded-xl px-3 py-2.5">
                         <span class="text-xs font-semibold ${done ? 'text-task line-through' : 'text-white'}">${escapeHtml(t.title)}${t.zone ? ` <em class="not-italic text-[10px] text-warn">📍${escapeHtml(t.zone)}</em>` : ''}</span>
-                        <span class="text-xs font-bold ${done ? 'text-task' : 'text-slate-500'}">${done ? '✅' : t.id}</span>
+                        <span class="text-xs font-bold ${done ? 'text-task' : 'text-slate-500'}">${done ? '✅' : (t.game ? `<button onclick="window.playMini('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-lg bg-crewmate text-space-950 text-[11px] font-bold">▶ Jouer</button>` : t.id)}</span>
                     </li>
                 `;
             }).join('');
@@ -1305,8 +1332,15 @@
             if (roomData.status !== 'playing' || !me.alive || me.role !== 'impostor' || !playersMap[targetUid]?.alive) return;
             if (lk && now() - lk < KILL_CD) return;
             const kb = writeBatch(db);
-            kb.update(playerRef(currentRoomCode, targetUid), { alive: false });
-            kb.update(secretRef(currentRoomCode, currentUser.uid), { lastKillAt: serverTimestamp() });
+            const sh = roomData.shield;
+            if (sh && sh.uid === targetUid && !sh.used) {
+                kb.update(secretRef(currentRoomCode, currentUser.uid), { lastKillAt: serverTimestamp() });
+                kb.update(roomRef(currentRoomCode), { shield: { uid: targetUid, used: true } });
+                await kb.commit();
+                return showToast('🛡️ Ta cible était protégée !');
+            }
+            kb.update(playerRef(currentRoomCode, targetUid), { alive: false, diedAt: serverTimestamp() });
+            kb.update(secretRef(currentRoomCode, currentUser.uid), { lastKillAt: serverTimestamp(), kills: arrayUnion({ t: targetUid }) });
             kb.update(roomRef(currentRoomCode), { unreportedBodies: increment(1) });
             await kb.commit();
             playSound('alarm');
@@ -1326,8 +1360,13 @@
                 const since = lm == null ? Infinity : now() - lm;
                 if (since < cd) return showToast(`Cooldown actif : attends ${Math.ceil((cd - since) / 1000)}s.`);
             }
+            if (kind === 'emergency') {
+                const lim = cfg().emergencyPerPlayer;
+                if ((me.meetingsUsed || 0) >= lim) return showToast(lim === 0 ? 'Les réunions d’urgence sont désactivées.' : 'Tu as utilisé toutes tes réunions d’urgence.');
+                updateDoc(playerRef(currentRoomCode, currentUser.uid), { meetingsUsed: increment(1) }).catch(() => {});
+            }
             await updateDoc(roomRef(currentRoomCode), {
-                status: 'meeting', sabotageActive: false, sabotageFixers: {}, meetingCaller: me.name, meetingKind: kind,
+                status: 'meeting', meetingId: Date.now(), shield: null, log: arrayUnion({ k: 'meeting', kind, by: me.name, ms: now() }), sabotageActive: false, sabotageFixers: {}, meetingCaller: me.name, meetingKind: kind,
                 meetingStart: serverTimestamp(), meetingDuration: roomData.settings?.meetingTime || 60,
                 votes: {}, unreportedBodies: 0
             });
@@ -1345,6 +1384,7 @@
             const alivePlayers = players.filter(p => p.alive);
             document.getElementById('votes-progress').textContent = `${Object.keys(votes).length} / ${alivePlayers.length} ont voté`;
 
+            renderChat();
             const myVote = votes[currentUser.uid];
             document.getElementById('meeting-vote-list').innerHTML = alivePlayers.map(p => `
                 <button ${(!me?.alive || myVote) ? 'disabled' : ''} onclick="window.castVote('${escapeHtml(p.uid)}')"
@@ -1354,7 +1394,7 @@
                         <span class="font-bold text-white text-sm">${escapeHtml(p.name)}</span>
                     </div>
                     <span class="text-xs font-bold ${votes[p.uid] ? 'text-task' : 'text-slate-500'}">
-                        ${votes[p.uid] ? 'A voté ✓' : 'Voter'}
+                        ${votes[p.uid] ? (cfg().anonymousVotes === false ? 'A voté → ' + escapeHtml(votes[p.uid] === 'SKIP' ? 'Passer' : (playersMap[votes[p.uid]]?.name || '?')) : 'A voté ✓') : 'Voter'}
                     </span>
                 </button>
             `).join('');
@@ -1369,7 +1409,8 @@
             clearInterval(meetingInterval);
             meetingInterval = setInterval(() => {
                 const left = Math.max(0, Math.ceil((meetingEnd() - now()) / 1000));
-                document.getElementById('meeting-countdown').textContent = `${left}s`;
+                const vin = Math.ceil(((tsMs(roomData.meetingStart) ?? now()) + cfg().discussionTime * 1000 - now()) / 1000);
+                document.getElementById('meeting-countdown').textContent = vin > 0 ? `${left}s · vote dans ${vin}s` : `${left}s`;
                 if (left === 0 && (isHost || now() - meetingEnd() > 4000)) {
                     clearInterval(meetingInterval);
                     window.resolveMeetingVotes();
@@ -1379,6 +1420,8 @@
 
         window.castVote = async (targetUid) => {
             if (!currentUser || !playersMap[currentUser.uid]?.alive) return;
+            const st = tsMs(roomData.meetingStart);
+            if (st && now() < st + cfg().discussionTime * 1000) return showToast('Le vote n’est pas encore ouvert : discutez !');
             const field = `votes.${currentUser.uid}`;
             await updateDoc(roomRef(currentRoomCode), { [field]: targetUid });
             playSound('click');
@@ -1401,11 +1444,13 @@
                 else if (count === topCount) { tie = true; }
             });
 
+            let ejName = null;
             if (topTarget && topTarget !== 'SKIP' && !tie && playersMap[topTarget]?.alive) {
-                await updateDoc(playerRef(currentRoomCode, topTarget), { alive: false });
+                ejName = playersMap[topTarget].name;
+                await updateDoc(playerRef(currentRoomCode, topTarget), { alive: false, diedAt: serverTimestamp() });
             }
 
-            await updateDoc(roomRef(currentRoomCode), { status: 'playing', votes: {}, lastMeetingEnd: serverTimestamp() });
+            await updateDoc(roomRef(currentRoomCode), { status: 'playing', votes: {}, lastMeetingEnd: serverTimestamp(), log: arrayUnion({ k: 'vote', who: ejName, ms: now() }) });
             } finally { resolving = false; }
         };
 
@@ -1434,6 +1479,7 @@
             await updateDoc(roomRef(currentRoomCode), {
                 status: 'ended',
                 finalRoles: Object.fromEntries(mergedPlayers().filter(p => p.role).map(p => [p.uid, p.role])),
+                stats: { kills: Object.fromEntries(Object.entries(secretsMap).filter(([, x]) => (x.kills || []).length).map(([u, x]) => [u, x.kills.map(k => k.t)])) },
                 winner,
                 winReason: reason || (winner === 'crewmates' ? 'Victoire de l’équipage !' : 'Victoire des Imposteurs !')
             });
@@ -1461,13 +1507,14 @@
                 </li>
             `).join('');
 
+            renderStats(players);
             document.getElementById('btn-host-restart').classList.toggle('hidden', !isHost);
         }
 
         window.hostRestartLobby = async () => {
             await updateDoc(roomRef(currentRoomCode), {
                 status: 'lobby',
-                finalRoles: {}, unreportedBodies: 0, sabotageFixers: {},
+                finalRoles: {}, stats: null, log: [], shield: null, unreportedBodies: 0, sabotageFixers: {},
                 sabotageActive: false,
                 votes: {},
                 winner: null,
@@ -1498,6 +1545,7 @@
             if (unsubscribeRoom) unsubscribeRoom();
             if (unsubscribePlayers) unsubscribePlayers();
             if (unsubscribeSecrets) unsubscribeSecrets();
+            stopChat();
             clearInterval(hbTimer); secretsMap = {};
             try { localStorage.removeItem('amongirl_room'); } catch (e) {}
             clearInterval(meetingInterval);
@@ -1507,6 +1555,365 @@
             document.getElementById('room-badge').classList.add('hidden');
             window.showScreen('screen-home');
         };
+
+        // =========================================================
+        // 8. EXTENSIONS : réglages, QR imprimables, chat, rôles spéciaux,
+        //    mini-jeux, stats, spectateur, règles, daltonisme
+        // =========================================================
+        const SPECIALS = {
+            engineer: { label: 'INGÉNIEUR', desc: 'Une fois par partie, tu peux réparer un sabotage tout seul.' },
+            detective: { label: 'DÉTECTIVE', desc: 'Une fois par partie, enquête : un joueur est-il Imposteur ?' },
+            guardian: { label: 'ANGE GARDIEN', desc: 'Une fois par partie, protège un joueur : le prochain kill sur lui échouera.' }
+        };
+        let guardNotified = false, invHandled = new Set();
+        const gv = (id) => document.getElementById(id);
+        const SETTINGS_DEFAULT = { emergencyPerPlayer: 1, discussionTime: 15, anonymousVotes: true, chatEnabled: true, roles: {} };
+        const cfg = () => ({ ...SETTINGS_DEFAULT, ...(roomData?.settings || {}) });
+
+        // ---------- Réglages avancés (MJ) ----------
+        function extraSettingsUI() {
+            let el = gv('extra-settings');
+            if (!el) {
+                const anchor = gv('cfg-impostors').closest('.glass-panel');
+                if (!anchor) return;
+                el = document.createElement('div');
+                el.id = 'extra-settings';
+                el.className = 'glass-panel rounded-2xl p-4 space-y-3';
+                const inp = 'w-full mt-1 bg-space-950 border border-slate-700 rounded-lg px-2.5 py-2 text-sm text-white';
+                const lab = 'text-[11px] font-semibold text-slate-400';
+                el.innerHTML = `
+                    <h3 class="font-space text-xs font-bold text-warn tracking-wider">⚙️ OPTIONS AVANCÉES</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="${lab}">Réunions d’urgence / joueur<input id="cfg-emg" type="number" min="0" max="5" onchange="window.saveHostSettings()" class="${inp}"></label>
+                        <label class="${lab}">Discussion avant vote (s)<input id="cfg-disc" type="number" min="0" max="120" onchange="window.saveHostSettings()" class="${inp}"></label>
+                        <label class="${lab}">Votes<select id="cfg-anon" onchange="window.saveHostSettings()" class="${inp}"><option value="1">Anonymes</option><option value="0">Publics</option></select></label>
+                        <label class="${lab} flex items-end gap-2 pb-2"><input id="cfg-chat" type="checkbox" onchange="window.saveHostSettings()"> Chat de réunion</label>
+                    </div>
+                    <p class="${lab}">Rôles spéciaux (parmi les équipiers)</p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white">
+                        <label><input id="cfg-r-eng" type="checkbox" onchange="window.saveHostSettings()"> 🛠️ Ingénieur</label>
+                        <label><input id="cfg-r-det" type="checkbox" onchange="window.saveHostSettings()"> 🔎 Détective</label>
+                        <label><input id="cfg-r-gua" type="checkbox" onchange="window.saveHostSettings()"> 🛡️ Ange gardien</label>
+                    </div>
+                    <button onclick="window.printTaskSheet()" class="w-full py-2.5 rounded-xl bg-space-800 border border-slate-600 text-xs font-bold text-crewmate active:scale-95">🖨️ Planche de QR codes des missions</button>`;
+                anchor.insertAdjacentElement('afterend', el);
+            }
+            el.classList.toggle('hidden', !isHost);
+            if (!isHost || !roomData) return;
+            const s = cfg(), idle = (id) => document.activeElement !== gv(id);
+            if (idle('cfg-emg')) gv('cfg-emg').value = s.emergencyPerPlayer;
+            if (idle('cfg-disc')) gv('cfg-disc').value = s.discussionTime;
+            gv('cfg-anon').value = s.anonymousVotes === false ? '0' : '1';
+            gv('cfg-chat').checked = s.chatEnabled !== false;
+            gv('cfg-r-eng').checked = !!s.roles?.engineer;
+            gv('cfg-r-det').checked = !!s.roles?.detective;
+            gv('cfg-r-gua').checked = !!s.roles?.guardian;
+        }
+        window.saveHostSettings = async () => {
+            if (!isHost) return;
+            const n = (id, d, lo, hi) => { const v = parseInt(gv(id).value); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
+            const meetingTime = n('cfg-meeting-time', 60, 15, 300);
+            await updateDoc(roomRef(currentRoomCode), {
+                settings: {
+                    impostorCount: n('cfg-impostors', 1, 1, 9),
+                    tasksPerPlayer: n('cfg-tasks-per-player', 3, 1, 20),
+                    meetingTime,
+                    cooldown: n('cfg-cooldown', 30, 5, 120),
+                    emergencyPerPlayer: n('cfg-emg', 1, 0, 5),
+                    discussionTime: Math.min(meetingTime - 10, n('cfg-disc', 15, 0, 120)),
+                    anonymousVotes: gv('cfg-anon').value !== '0',
+                    chatEnabled: gv('cfg-chat').checked,
+                    roles: { engineer: gv('cfg-r-eng').checked, detective: gv('cfg-r-det').checked, guardian: gv('cfg-r-gua').checked }
+                }
+            });
+        };
+
+        // ---------- Planche de QR imprimable ----------
+        window.printTaskSheet = () => {
+            const tasks = (roomData?.tasksCatalog || []).filter(t => !t.game);
+            if (!tasks.length) return showToast('Aucune mission physique à imprimer.');
+            const ov = document.createElement('div');
+            ov.id = 'print-sheet';
+            ov.className = 'fixed inset-0 z-[80] bg-white text-black overflow-auto p-4';
+            ov.innerHTML = `<div class="no-print flex gap-2 mb-4"><button onclick="window.print()" class="px-4 py-2 rounded-lg bg-black text-white font-bold text-sm">🖨️ Imprimer</button><button onclick="document.getElementById('print-sheet').remove()" class="px-4 py-2 rounded-lg border border-black font-bold text-sm">Fermer</button></div><div id="ps-grid" class="grid grid-cols-2 gap-4"></div>`;
+            document.body.appendChild(ov);
+            tasks.forEach(t => {
+                const card = document.createElement('div');
+                card.style.cssText = 'border:2px dashed #000;border-radius:12px;padding:12px;text-align:center;break-inside:avoid;';
+                card.innerHTML = `<div style="font-weight:900;font-size:15px;margin-bottom:4px">${escapeHtml(t.title)}</div>${t.zone ? `<div style="font-size:12px;margin-bottom:6px">📍 ${escapeHtml(t.zone)}</div>` : ''}<div class="qrh" style="display:inline-block"></div><div style="font-family:monospace;font-size:10px;margin-top:4px">${escapeHtml(t.id)}</div>`;
+                gv('ps-grid').appendChild(card);
+                new QRCode(card.querySelector('.qrh'), { text: `AMONGIRL:${t.id}`, width: 150, height: 150 });
+            });
+        };
+
+        // ---------- Chat de réunion ----------
+        let chatUnsub = null, chatMsgs = [], chatMid = null;
+        const chatCol = () => collection(db, 'artifacts', appId, 'public', 'data', `chat_${currentRoomCode}`);
+        function stopChat() { if (chatUnsub) { chatUnsub(); chatUnsub = null; } chatMid = null; chatMsgs = []; }
+        function startChat() {
+            if (cfg().chatEnabled === false || !roomData?.meetingId || chatMid === roomData.meetingId) return;
+            stopChat();
+            chatMid = roomData.meetingId;
+            chatUnsub = onSnapshot(query(chatCol(), where('mid', '==', chatMid)), (snap) => {
+                chatMsgs = snap.docs.map(d => d.data()).sort((a, b) => a.at - b.at);
+                renderChat();
+            }, () => {});
+        }
+        function renderChat() {
+            let el = gv('meeting-chat');
+            if (cfg().chatEnabled === false) { if (el) el.classList.add('hidden'); return; }
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'meeting-chat';
+                el.className = 'glass-panel rounded-2xl p-3 mt-3';
+                el.innerHTML = `<p class="font-space text-[11px] font-bold text-slate-300 mb-2">💬 DISCUSSION</p><div id="chat-list" class="space-y-1.5 max-h-40 overflow-y-auto mb-2 text-xs"></div><div class="flex gap-2"><input id="chat-input" maxlength="200" placeholder="Ton message…" class="flex-1 bg-space-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none"><button onclick="window.sendChat()" class="px-3 rounded-lg bg-crewmate text-space-950 font-bold text-sm">➤</button></div>`;
+                gv('btn-host-end-meeting').insertAdjacentElement('afterend', el);
+                gv('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') window.sendChat(); });
+            }
+            el.classList.remove('hidden');
+            const list = gv('chat-list');
+            const stick = list.scrollTop + list.clientHeight >= list.scrollHeight - 20;
+            list.innerHTML = chatMsgs.map(m => `<div><span class="inline-block w-2.5 h-2.5 rounded-full align-middle mr-1" style="background:${safeColor(m.color)}"></span><b class="text-white">${escapeHtml(m.name)}</b> <span class="text-slate-300">${escapeHtml(m.text)}</span></div>`).join('') || '<p class="text-slate-500">Aucun message.</p>';
+            if (stick) list.scrollTop = list.scrollHeight;
+        }
+        window.sendChat = async () => {
+            const me = playersMap[currentUser?.uid], input = gv('chat-input');
+            const text = input.value.trim().slice(0, 200);
+            if (!text || !roomData?.meetingId) return;
+            if (!me?.alive) return showToast('Les fantômes ne peuvent pas parler.');
+            input.value = '';
+            await setDoc(doc(chatCol()), { uid: currentUser.uid, name: me.name, color: safeColor(me.color), text, mid: roomData.meetingId, at: now() });
+        };
+
+        // ---------- Rôles spéciaux ----------
+        function pickPlayer(title, filter) {
+            return new Promise(res => {
+                const ov = document.createElement('div');
+                ov.className = 'fixed inset-0 z-[70] bg-space-950/95 flex items-center justify-center p-4';
+                ov.innerHTML = `<div class="glass-panel rounded-2xl p-5 w-full max-w-sm"><h3 class="font-space font-bold text-crewmate text-sm mb-3"></h3><div class="pp space-y-2"></div><button class="ppx w-full mt-3 py-2 text-xs text-slate-400">Annuler</button></div>`;
+                ov.querySelector('h3').textContent = title;
+                document.body.appendChild(ov);
+                Object.values(playersMap).filter(filter).forEach(p => {
+                    const b = document.createElement('button');
+                    b.className = 'w-full py-3 rounded-xl bg-space-950 border border-slate-600 text-white text-sm font-bold';
+                    b.textContent = p.name;
+                    b.onclick = () => { ov.remove(); res(p.uid); };
+                    ov.querySelector('.pp').appendChild(b);
+                });
+                ov.querySelector('.ppx').onclick = () => { ov.remove(); res(null); };
+            });
+        }
+        function renderSpecialPanel(me) {
+            let el = gv('special-actions-panel');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'special-actions-panel';
+                el.className = 'glass-panel rounded-2xl p-3 space-y-2 border-crewmate/40';
+                gv('impostor-actions-panel').insertAdjacentElement('afterend', el);
+            }
+            if (!roomData.shield?.used) guardNotified = false;
+            if (me.special === 'guardian' && roomData.shield?.used && !guardNotified) { guardNotified = true; showToast('🛡️ Ton bouclier a bloqué une attaque !', false); }
+            const show = !!me.special && me.alive && impPanelOpen;
+            el.classList.toggle('hidden', !show);
+            if (!show) return;
+            const btn = 'w-full py-3 rounded-xl bg-crewmate/20 border border-crewmate text-crewmate font-bold text-xs disabled:opacity-40';
+            const used = !!me.abilityUsed;
+            let h = '';
+            if (me.special === 'engineer') h = `<button onclick="window.specialAbility('engineer')" ${used || !roomData.sabotageActive ? 'disabled' : ''} class="${btn}">🛠️ Réparation express${used ? ' (utilisée)' : ''}</button>`;
+            if (me.special === 'detective') {
+                h = `<button onclick="window.specialAbility('detective')" ${used ? 'disabled' : ''} class="${btn}">🔎 Enquêter sur un joueur${used ? ' (utilisé)' : ''}</button>`;
+                if (me.invResult) h += `<p class="text-xs text-white text-center">${escapeHtml(playersMap[me.invResult.uid]?.name || '?')} ${me.invResult.imp ? 'EST un Imposteur 🔴' : 'n’est PAS un Imposteur 🟢'}</p>`;
+                else if (used) h += '<p class="text-xs text-slate-400 text-center">Résultat en attente du MJ…</p>';
+            }
+            if (me.special === 'guardian') h = `<button onclick="window.specialAbility('guardian')" ${used ? 'disabled' : ''} class="${btn}">🛡️ Protéger un joueur${used ? ' (utilisé)' : ''}</button>`;
+            el.innerHTML = h;
+        }
+        window.specialAbility = async (kind) => {
+            const me = mergedMe();
+            if (me.special !== kind || me.abilityUsed || !me.alive || roomData.status !== 'playing') return;
+            const mine = secretRef(currentRoomCode, currentUser.uid);
+            if (kind === 'engineer') {
+                if (!roomData.sabotageActive) return;
+                await updateDoc(roomRef(currentRoomCode), { [`sabotageFixers.${currentUser.uid}`]: true, [`sabotageFixers.${currentUser.uid}x`]: true });
+                await updateDoc(mine, { abilityUsed: true });
+            } else {
+                const target = await pickPlayer(kind === 'detective' ? 'Enquêter sur…' : 'Protéger…', p => p.alive && p.uid !== currentUser.uid);
+                if (!target) return;
+                if (kind === 'detective') await updateDoc(mine, { invTarget: target, abilityUsed: true });
+                else {
+                    await updateDoc(roomRef(currentRoomCode), { shield: { uid: target, used: false } });
+                    await updateDoc(mine, { abilityUsed: true });
+                    showToast('Bouclier posé jusqu’à la prochaine réunion.', false);
+                }
+            }
+        };
+
+        // ---------- Mini-jeux sur téléphone ----------
+        const QUIZ = [
+            ['Capitale de l’Australie ?', 'Canberra', ['Sydney', 'Melbourne', 'Perth']],
+            ['Combien de côtés a un hexagone ?', '6', ['5', '7', '8']],
+            ['Quelle planète est la plus proche du Soleil ?', 'Mercure', ['Vénus', 'Mars', 'Jupiter']],
+            ['Quel animal est le plus rapide sur terre ?', 'Le guépard', ['Le lion', 'Le cheval', 'L’autruche']],
+            ['Symbole chimique de l’or ?', 'Au', ['Ag', 'Or', 'Go']],
+            ['Plus grand océan du monde ?', 'Pacifique', ['Atlantique', 'Indien', 'Arctique']],
+            ['Combien de joueurs dans une équipe de football sur le terrain ?', '11', ['9', '10', '12']],
+            ['Quel organe pompe le sang ?', 'Le cœur', ['Le foie', 'Le poumon', 'Le rein']],
+            ['Fleuve qui traverse Paris ?', 'La Seine', ['La Loire', 'Le Rhône', 'La Garonne']],
+            ['Combien font 7 × 8 ?', '56', ['54', '48', '63']],
+            ['Quelle couleur obtient-on avec bleu + jaune ?', 'Vert', ['Orange', 'Violet', 'Marron']],
+            ['Dans quel pays se trouve le Machu Picchu ?', 'Pérou', ['Mexique', 'Chili', 'Bolivie']]
+        ];
+        function miniOverlay(title, build) {
+            return new Promise(res => {
+                const ov = document.createElement('div');
+                ov.className = 'fixed inset-0 z-[70] bg-space-950/95 flex items-center justify-center p-4';
+                ov.innerHTML = `<div class="glass-panel rounded-2xl p-5 w-full max-w-sm text-center"><div class="flex justify-between items-center mb-3"><h3 class="font-space font-bold text-crewmate text-sm">${title}</h3><button class="mx text-slate-400 text-lg">✕</button></div><div class="mb"></div></div>`;
+                document.body.appendChild(ov);
+                const done = (ok) => { ov.remove(); res(ok); };
+                ov.querySelector('.mx').onclick = () => done(false);
+                build(ov.querySelector('.mb'), done);
+            });
+        }
+        function gameSimon(body, done) {
+            const cols = ['#ff2e4c', '#00e5ff', '#22c55e', '#f59e0b'];
+            let seq = [], pos = 0, lock = true;
+            body.innerHTML = `<p class="sm-t text-xs text-slate-300 mb-3">Regarde…</p><div class="grid grid-cols-2 gap-3">${cols.map((c, i) => `<button data-i="${i}" class="h-24 rounded-2xl" style="background:${c};opacity:.5"></button>`).join('')}</div>`;
+            const pads = [...body.querySelectorAll('button')], t = body.querySelector('.sm-t');
+            const flash = (i) => new Promise(r => { pads[i].style.opacity = 1; setTimeout(() => { pads[i].style.opacity = .5; setTimeout(r, 200); }, 450); });
+            const round = async () => {
+                seq.push(Math.floor(Math.random() * 4)); pos = 0; lock = true; t.textContent = 'Regarde…';
+                await new Promise(r => setTimeout(r, 500));
+                for (const i of seq) await flash(i);
+                lock = false; t.textContent = `À toi ! (${seq.length}/5)`;
+            };
+            pads.forEach(b => b.onclick = () => {
+                if (lock) return;
+                const i = +b.dataset.i; flash(i);
+                if (i !== seq[pos]) { lock = true; t.textContent = 'Raté ! Réessaie.'; setTimeout(() => done(false), 900); return; }
+                if (++pos === seq.length) { if (seq.length >= 5) { lock = true; t.textContent = 'Bravo !'; setTimeout(() => done(true), 600); } else round(); }
+            });
+            round();
+        }
+        function gameQuiz(body, done) {
+            const qs = shuffle([...QUIZ]).slice(0, 3); let i = 0;
+            const show = () => {
+                const [q, a, w] = qs[i], opts = shuffle([a, ...w]);
+                body.innerHTML = `<p class="text-[11px] text-slate-400 mb-1">Question ${i + 1}/3</p><p class="text-sm font-bold text-white mb-3">${escapeHtml(q)}</p>` + opts.map(o => `<button data-a="${escapeHtml(o)}" class="w-full mb-2 py-2.5 rounded-xl bg-space-800 border border-slate-600 text-sm text-white">${escapeHtml(o)}</button>`).join('');
+                body.querySelectorAll('button').forEach(b => b.onclick = () => {
+                    if (b.dataset.a === a) { if (++i >= 3) { body.innerHTML = '<p class="text-task font-bold">Bravo !</p>'; setTimeout(() => done(true), 600); } else show(); }
+                    else { body.innerHTML = '<p class="text-impostor font-bold">Mauvaise réponse ! Réessaie.</p>'; setTimeout(() => done(false), 900); }
+                });
+            };
+            show();
+        }
+        function gameMath(body, done) {
+            let n = 0, t = 25, cur;
+            const mk = () => { const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8); return Math.random() < .5 ? [`${a} × ${b}`, a * b] : [`${a * b} ÷ ${a}`, b]; };
+            body.innerHTML = `<p class="mt text-xs text-slate-400 mb-2"></p><p class="mq font-space text-2xl text-white mb-3"></p><input class="ma w-full bg-space-950 border border-slate-600 rounded-xl px-3 py-3 text-center text-white text-lg mb-3" type="number" inputmode="numeric"><button class="mo w-full py-3 rounded-xl bg-crewmate text-space-950 font-bold">Valider</button>`;
+            const q = (s) => body.querySelector(s);
+            const next = () => { cur = mk(); q('.mq').textContent = `${cur[0]} = ?`; q('.ma').value = ''; q('.ma').focus(); };
+            const iv = setInterval(() => {
+                if (!document.body.contains(body)) return clearInterval(iv);
+                q('.mt').textContent = `⏱ ${--t}s · ${n}/3`;
+                if (t <= 0) { clearInterval(iv); done(false); }
+            }, 1000);
+            q('.mo').onclick = () => {
+                if (parseInt(q('.ma').value) === cur[1]) { if (++n >= 3) { clearInterval(iv); return done(true); } next(); } else q('.ma').value = '';
+            };
+            next();
+        }
+        window.playMini = async (tid) => {
+            const t = (roomData.tasksCatalog || []).find(x => x.id === tid);
+            const G = { simon: ['🧠 Mémoire', gameSimon], quiz: ['❓ Quiz', gameQuiz], calcul: ['➗ Calcul mental', gameMath] }[t?.game];
+            if (!G || (mergedMe().completedTasks || []).includes(tid)) return;
+            if (await miniOverlay(G[0], G[1])) completeTaskByCode(`AMONGIRL:${tid}`);
+        };
+
+        // ---------- Spectateur & statistiques ----------
+        function renderSpectator(me, players) {
+            let el = gv('spectator-panel');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'spectator-panel';
+                el.className = 'glass-panel rounded-2xl p-4 space-y-2';
+                gv('ghost-banner').insertAdjacentElement('afterend', el);
+            }
+            el.classList.toggle('hidden', me.alive);
+            if (me.alive) return;
+            const log = (roomData.log || []).slice(-6).reverse().map(e => e.k === 'meeting'
+                ? `🚨 ${e.kind === 'body' ? 'Corps signalé' : 'Réunion d’urgence'} · ${escapeHtml(e.by)}`
+                : (e.who ? `🗳️ ${escapeHtml(e.who)} a été éjecté(e)` : '🗳️ Personne n’a été éjecté')).join('<br>');
+            el.innerHTML = `<p class="font-space text-[11px] font-bold text-slate-300">👻 MODE SPECTATEUR</p>
+                <div class="flex flex-wrap gap-1.5">${players.map(p => `<span class="px-2 py-1 rounded-lg bg-space-950 border border-slate-700 text-[11px] ${p.alive ? 'text-white' : 'text-slate-500 line-through'}">${p.alive ? '❤️' : '💀'} ${escapeHtml(p.name)}</span>`).join('')}</div>
+                <p class="text-[11px] text-slate-400 leading-5">${log || 'Aucun événement pour le moment.'}</p>`;
+        }
+        function renderStats(players) {
+            let el = gv('end-stats');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'end-stats';
+                el.className = 'glass-panel rounded-2xl p-4 space-y-3 text-xs text-slate-200';
+                gv('end-roles-list').closest('.glass-panel').insertAdjacentElement('afterend', el);
+            }
+            const kills = roomData.stats?.kills || {}, N = (u) => escapeHtml(playersMap[u]?.name || '?');
+            const killerOf = {};
+            Object.entries(kills).forEach(([k, ts]) => ts.forEach(t => { killerOf[t] = k; }));
+            const crew = players.filter(p => p.taskTotal > 0).sort((a, b) => (b.taskDone || 0) - (a.taskDone || 0));
+            const dead = players.filter(p => !p.alive).sort((a, b) => (tsMs(a.diedAt) || 0) - (tsMs(b.diedAt) || 0));
+            const meetings = (roomData.log || []).filter(e => e.k === 'meeting');
+            const H = (t) => `<p class="font-space text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">${t}</p>`;
+            el.innerHTML = `<div>${H('🏆 Missions accomplies')}${crew.map(p => `${escapeHtml(p.name)} : ${p.taskDone || 0}/${p.taskTotal}`).join('<br>') || '—'}</div>
+                <div>${H('🔪 Éliminations')}${Object.entries(kills).map(([k, ts]) => `${N(k)} : ${ts.length}`).join('<br>') || 'Aucune'}</div>
+                <div>${H('☠️ Ordre d’élimination')}${dead.map((p, i) => `${i + 1}. ${escapeHtml(p.name)} — ${killerOf[p.uid] ? 'tué(e) par ' + N(killerOf[p.uid]) : 'éjecté(e) au vote'}`).join('<br>') || 'Personne'}</div>
+                <div>${H('🚨 Réunions (' + meetings.length + ')')}${meetings.map(e => `${e.kind === 'body' ? 'Corps' : 'Urgence'} · ${escapeHtml(e.by)}`).join('<br>') || 'Aucune'}</div>`;
+        }
+
+        // ---------- Règles & mode daltonien ----------
+        window.showRules = () => {
+            const ov = document.createElement('div');
+            ov.className = 'fixed inset-0 z-[70] bg-space-950/95 overflow-auto p-4';
+            ov.innerHTML = `<div class="glass-panel rounded-2xl p-5 max-w-md mx-auto text-sm text-slate-200 space-y-3">
+                <div class="flex justify-between items-center"><h3 class="font-space font-black text-crewmate">📖 COMMENT JOUER</h3><button class="rx text-slate-400 text-lg">✕</button></div>
+                <p><b class="text-white">But.</b> Les Équipiers accomplissent leurs missions IRL (scan de QR, mini-jeux) ou démasquent les Imposteurs. Les Imposteurs éliminent en secret jusqu’à être aussi nombreux que les équipiers.</p>
+                <p><b class="text-white">Ton rôle.</b> Maintiens ton doigt sur la carte secrète pour le voir. Les Imposteurs voient leurs alliés et ont des boutons Éliminer / Saboter.</p>
+                <p><b class="text-white">Missions.</b> Scanne le QR d’une mission, ou saisis son code. Les Imposteurs font semblant.</p>
+                <p><b class="text-white">Corps &amp; réunions.</b> Tu trouves un corps ? « Signaler un corps ». Sinon, une réunion d’urgence (limitée). On discute, puis on vote : le plus voté est éjecté.</p>
+                <p><b class="text-white">Sabotage.</b> Il faut 2 joueurs différents pour le réparer avant la fin du compte à rebours, sinon les Imposteurs gagnent.</p>
+                <p><b class="text-white">Éliminé ?</b> Tu deviens fantôme : tu peux encore faire tes missions et suivre la partie.</p>
+                <p><b class="text-white">Rôles spéciaux.</b> 🛠️ Ingénieur (répare seul), 🔎 Détective (enquête), 🛡️ Ange gardien (protège), une seule fois chacun.</p></div>`;
+            document.body.appendChild(ov);
+            ov.querySelector('.rx').onclick = () => ov.remove();
+        };
+        const SYMS = ['▲', '●', '■', '◆', '★', '✚', '♥', '♣', '☀', '☾'];
+        const toRgb = (h) => `rgb(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',')})`;
+        const COLOR_RGB = COLORS.map(toRgb);
+        let cbMode = false, cbRaf = 0;
+        try { cbMode = localStorage.getItem('amongirl_cb') === '1'; } catch (e) {}
+        function applyCB() {
+            document.querySelectorAll('.rounded-full[style*="background"]').forEach(el => {
+                const idx = COLOR_RGB.indexOf(el.style.backgroundColor.replace(/\s/g, ''));
+                if (idx < 0) return;
+                if (cbMode) { if (el.textContent !== SYMS[idx]) { el.textContent = SYMS[idx]; el.classList.add('cb-sym'); } }
+                else if (el.classList.contains('cb-sym')) { el.textContent = ''; el.classList.remove('cb-sym'); }
+            });
+        }
+        window.toggleColorBlind = () => {
+            cbMode = !cbMode;
+            try { localStorage.setItem('amongirl_cb', cbMode ? '1' : '0'); } catch (e) {}
+            applyCB();
+            showToast(cbMode ? 'Mode daltonien activé (formes sur les couleurs).' : 'Mode daltonien désactivé.', false);
+        };
+        new MutationObserver(() => { if (!cbRaf) cbRaf = requestAnimationFrame(() => { cbRaf = 0; applyCB(); }); })
+            .observe(gv('app'), { childList: true, subtree: true });
+        gv('toggle-sound').insertAdjacentHTML('beforebegin', `
+            <button onclick="window.showRules()" class="p-2.5 rounded-xl glass-panel text-slate-300 text-xs font-bold" aria-label="Règles">?</button>
+            <button onclick="window.toggleColorBlind()" class="p-2.5 rounded-xl glass-panel text-slate-300 text-xs" aria-label="Mode daltonien">👁</button>`);
+        gv('new-task-title').placeholder = 'Mission @Zone #simon/#quiz/#calcul';
+
+        // ---------- PWA ----------
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
 
         // Lancement
         initFirebase();
