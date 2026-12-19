@@ -8,10 +8,42 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <style>
         .cb-sym{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;font-size:11px;font-weight:900;color:#05070e;line-height:1}
+
+        /* ===== Adaptatif : zones sûres, hauteur dynamique, tablette & ordinateur ===== */
+        html { -webkit-text-size-adjust: 100%; }
+        body { min-height: 100vh; min-height: 100dvh; }
+        #app {
+            min-height: 100vh; min-height: 100dvh;
+            padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+            padding-left: max(1rem, env(safe-area-inset-left, 0px));
+            padding-right: max(1rem, env(safe-area-inset-right, 0px));
+        }
+        #toast { top: calc(1rem + env(safe-area-inset-top, 0px)); }
+        #screen-player-setup { max-width: 440px; margin-left: auto; margin-right: auto; width: 100%; }
+        @media (min-width: 768px) {
+            #app { max-width: 720px; }
+            body { font-size: 17px; }
+        }
+        @media (min-width: 1024px) {
+            #app { max-width: 1080px; }
+            #screen-home:not(.hidden) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: center; }
+            #screen-home > :first-child { grid-column: 1 / -1; }
+            #screen-lobby:not(.hidden), #screen-play:not(.hidden), #screen-meeting:not(.hidden), #screen-end:not(.hidden) {
+                display: block; column-count: 2; column-gap: 1rem;
+            }
+            #screen-lobby > *, #screen-play > *, #screen-meeting > *, #screen-end > * {
+                break-inside: avoid; margin-bottom: .75rem;
+            }
+            #screen-lobby > .hidden, #screen-play > .hidden, #screen-meeting > .hidden, #screen-end > .hidden { display: none; }
+            #screen-lobby > button, #screen-play > button, #screen-meeting > button, #screen-end > button { width: 100%; }
+        }
+        @media (max-height: 480px) and (orientation: landscape) { #app { padding-top: calc(.5rem + env(safe-area-inset-top, 0px)); } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
         @media print{body>*:not(#print-sheet){display:none!important}#print-sheet{position:static!important;overflow:visible!important}.no-print{display:none!important}}
     </style>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Among Us IRL - Multijoueur Temps Réel</title>
     <!-- Tailwind CSS (compilé, sans CDN) -->
     <!-- Google Fonts: Inter & Orbitron -->
