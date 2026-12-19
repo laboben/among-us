@@ -1190,10 +1190,10 @@
             if (!me.alive) return showToast('Les fantômes ne peuvent pas réparer.');
             if (roomData.status !== 'playing' || !roomData.sabotageActive) return showToast('Aucun sabotage en cours.', false);
             const k = code.slice(-1), other = (roomData.sabotageFixers || {})[k === 'A' ? 'B' : 'A'];
-            if (other && now() - other.ms <= PANEL_WIN && other.uid === currentUser.uid) return showToast('Il faut un AUTRE joueur sur l’autre panneau !');
+            if (other && now() - other.ms <= panelWin() && other.uid === currentUser.uid) return showToast('Il faut un AUTRE joueur sur l’autre panneau !');
             await updateDoc(roomRef(currentRoomCode), { [`sabotageFixers.${k}`]: { uid: currentUser.uid, ms: now() } });
             playSound('task');
-            showToast(`Panneau ${k} activé ! Un autre joueur doit activer le panneau ${k === 'A' ? 'B' : 'A'} dans les 15 s.`, false);
+            showToast(`Panneau ${k} activé ! Un autre joueur doit activer le panneau ${k === 'A' ? 'B' : 'A'} dans les ${cfg().panelWindow ?? 15} s.`, false);
         }
         async function completeTaskByCode(rawCode) {
             const code = rawCode.trim().toUpperCase().replace('AMONGIRL:', '');
@@ -1317,9 +1317,9 @@
         };
         setInterval(() => {
             if (!roomData || roomData.status !== 'playing' || !roomData.sabotageActive) return;
-            const left = Math.ceil(((tsMs(roomData.sabotageStart) ?? now()) + SAB_DUR * 1000 - now()) / 1000);
+            const left = Math.ceil(((tsMs(roomData.sabotageStart) ?? now()) + (cfg().sabotageDuration ?? SAB_DUR) * 1000 - now()) / 1000);
             const f = roomData.sabotageFixers || {}, panels = cfg().sabotagePanels !== false;
-            const fresh = (x) => x && typeof x === 'object' && now() - x.ms <= PANEL_WIN;
+            const fresh = (x) => x && typeof x === 'object' && now() - x.ms <= panelWin();
             const fixed = panels ? (fresh(f.A) && fresh(f.B) && f.A.uid !== f.B.uid) : Object.keys(f).length >= 2;
             const btn = document.getElementById('btn-fix-sabotage');
             if (btn) btn.textContent = panels
@@ -1577,7 +1577,7 @@
         // 8. EXTENSIONS : réglages, QR imprimables, chat, rôles spéciaux,
         //    mini-jeux, stats, spectateur, règles, daltonisme
         // =========================================================
-        const PANEL_WIN = 15000;
+        const panelWin = () => (cfg().panelWindow ?? 15) * 1000;
         const SPECIALS = {
             engineer: { label: 'INGÉNIEUR', desc: 'Une fois par partie, tu peux réparer un sabotage tout seul.' },
             detective: { label: 'DÉTECTIVE', desc: 'Une fois par partie, enquête : un joueur est-il Imposteur ?' },
@@ -1585,7 +1585,7 @@
         };
         let guardNotified = false, invHandled = new Set();
         const gv = (id) => document.getElementById(id);
-        const SETTINGS_DEFAULT = { sabotagePanels: true, emergencyPerPlayer: 1, discussionTime: 15, anonymousVotes: true, chatEnabled: true, roles: {} };
+        const SETTINGS_DEFAULT = { sabotageDuration: 90, sabotagePanels: true, panelWindow: 15, emergencyPerPlayer: 1, discussionTime: 15, anonymousVotes: true, chatEnabled: true, roles: {} };
         const cfg = () => ({ ...SETTINGS_DEFAULT, ...(roomData?.settings || {}) });
 
         // ---------- Réglages avancés (MJ) ----------
@@ -1607,6 +1607,8 @@
                         <label class="${lab}">Votes<select id="cfg-anon" onchange="window.saveHostSettings()" class="${inp}"><option value="1">Anonymes</option><option value="0">Publics</option></select></label>
                         <label class="${lab} flex items-end gap-2 pb-2"><input id="cfg-chat" type="checkbox" onchange="window.saveHostSettings()"> Chat de réunion</label>
                         <label class="${lab} col-span-2 flex items-center gap-2"><input id="cfg-panels" type="checkbox" onchange="window.saveHostSettings()"> ⚡ Réparer le sabotage en scannant 2 panneaux QR (A et B)</label>
+                        <label class="${lab} col-span-2">Durée du sabotage avant la défaite des équipiers (secondes)<input id="cfg-sabdur" type="number" min="20" max="300" onchange="window.saveHostSettings()" class="${inp}"></label>
+                        <label class="${lab} col-span-2">Délai max entre les scans A et B (secondes)<input id="cfg-pwin" type="number" min="3" max="120" onchange="window.saveHostSettings()" class="${inp}"></label>
                     </div>
                     <p class="${lab}">Rôles spéciaux (parmi les équipiers)</p>
                     <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white">
@@ -1625,6 +1627,8 @@
             gv('cfg-anon').value = s.anonymousVotes === false ? '0' : '1';
             gv('cfg-chat').checked = s.chatEnabled !== false;
             gv('cfg-panels').checked = s.sabotagePanels !== false;
+            if (idle('cfg-pwin')) gv('cfg-pwin').value = s.panelWindow;
+            if (idle('cfg-sabdur')) gv('cfg-sabdur').value = s.sabotageDuration;
             gv('cfg-r-eng').checked = !!s.roles?.engineer;
             gv('cfg-r-det').checked = !!s.roles?.detective;
             gv('cfg-r-gua').checked = !!s.roles?.guardian;
@@ -1644,6 +1648,8 @@
                     anonymousVotes: gv('cfg-anon').value !== '0',
                     chatEnabled: gv('cfg-chat').checked,
                     sabotagePanels: gv('cfg-panels').checked,
+                    panelWindow: n('cfg-pwin', 15, 3, 120),
+                    sabotageDuration: n('cfg-sabdur', 90, 20, 300),
                     roles: { engineer: gv('cfg-r-eng').checked, detective: gv('cfg-r-det').checked, guardian: gv('cfg-r-gua').checked }
                 }
             });
@@ -1899,7 +1905,7 @@
                 <p><b class="text-white">Ton rôle.</b> Maintiens ton doigt sur la carte secrète pour le voir. Les Imposteurs voient leurs alliés et ont des boutons Éliminer / Saboter.</p>
                 <p><b class="text-white">Missions.</b> Scanne le QR d’une mission, ou saisis son code. Les Imposteurs font semblant.</p>
                 <p><b class="text-white">Corps &amp; réunions.</b> Tu trouves un corps ? « Signaler un corps ». Sinon, une réunion d’urgence (limitée). On discute, puis on vote : le plus voté est éjecté.</p>
-                <p><b class="text-white">Sabotage.</b> Deux panneaux QR (A et B) sont cachés dans la maison. Deux joueurs différents doivent les scanner à moins de 15 s d’écart avant la fin du compte à rebours, sinon les Imposteurs gagnent.</p>
+                <p><b class="text-white">Sabotage.</b> Deux panneaux QR (A et B) sont cachés dans la maison. Deux joueurs différents doivent les scanner dans le délai réglé par le MJ (15 s par défaut) avant la fin du compte à rebours, sinon les Imposteurs gagnent.</p>
                 <p><b class="text-white">Éliminé ?</b> Tu deviens fantôme : tu peux encore faire tes missions et suivre la partie.</p>
                 <p><b class="text-white">Rôles spéciaux.</b> 🛠️ Ingénieur (répare seul), 🔎 Détective (enquête), 🛡️ Ange gardien (protège), une seule fois chacun.</p></div>`;
             document.body.appendChild(ov);
