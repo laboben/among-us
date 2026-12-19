@@ -206,6 +206,7 @@
         <!-- 3. LOBBY & PARAMÉTRAGE (VUE MJ + VUE JOUEUR)            -->
         <!-- ======================================================= -->
         <section id="screen-lobby" class="hidden flex-1 flex flex-col gap-3">
+            <button onclick="window.confirmLeave()" class="self-start text-xs font-semibold text-slate-400 hover:text-white py-1">← Quitter la salle</button>
             <!-- Bandeau QR Code de la salle -->
             <div class="glass-panel rounded-2xl p-4 text-center">
                 <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Code de la salle</p>
@@ -296,6 +297,7 @@
         <!-- 4. ÉCRAN DE JEU (SYNCHRONISÉ SUR CHAQUE TÉLÉPHONE)      -->
         <!-- ======================================================= -->
         <section id="screen-play" class="hidden flex-1 flex flex-col gap-3">
+            <button onclick="window.confirmLeave()" class="self-end text-[11px] font-semibold text-slate-500 hover:text-white">Quitter la partie ✕</button>
             <!-- Bandeau Sabotage actif -->
             <div id="sabotage-banner" class="hidden glass-panel rounded-xl p-3 border-impostor bg-impostor/20 text-center neon-red">
                 <p class="font-space text-xs font-black text-impostor tracking-widest animate-pulse">🚨 SABOTAGE EN COURS 🚨</p>
@@ -387,6 +389,7 @@
         <!-- 5. PHASE DE RÉUNION & VOTE EN TEMPS RÉEL                -->
         <!-- ======================================================= -->
         <section id="screen-meeting" class="hidden flex-1 flex flex-col gap-3">
+            <button onclick="window.confirmLeave()" class="self-end text-[11px] font-semibold text-slate-500 hover:text-white">Quitter la partie ✕</button>
             <div class="glass-panel rounded-2xl p-4 border-impostor/60 neon-red text-center">
                 <span class="inline-block px-3 py-0.5 rounded-full bg-impostor/20 text-impostor text-[10px] font-bold uppercase tracking-widest mb-1">Alerte maximale</span>
                 <h2 class="font-space font-black text-xl text-white">RÉUNION & VOTE</h2>
@@ -837,7 +840,7 @@
             document.getElementById('room-badge').classList.remove('hidden');
 
             unsubscribeRoom = onSnapshot(roomRef(code), (snap) => {
-                if (!snap.exists()) return;
+                if (!snap.exists()) { if (roomData) { window.leaveRoom(true); showToast('La salle a été fermée par le MJ.'); } return; }
                 const prevStatus = roomData?.status;
                 roomData = snap.data();
                 isHost = (currentUser && roomData.hostId === currentUser.uid);
@@ -1472,10 +1475,25 @@
             });
         };
 
+        window.confirmLeave = () => {
+            const st = roomData?.status;
+            const msg = st === 'lobby'
+                ? (isHost ? 'Fermer la salle ? Les joueurs seront renvoyés à l’accueil.' : 'Quitter la salle ?')
+                : 'Quitter la partie en cours ? Tu ne pourras pas reprendre ton rôle.';
+            if (!confirm(msg)) return;
+            if (st === 'meeting' || st === 'playing') {
+                // en cours de partie : on garde le joueur dans la salle (son rôle reste valable) et on quitte seulement l'écran
+                try { localStorage.removeItem('amongirl_room'); } catch (e) {}
+            }
+            window.leaveRoom();
+        };
         window.leaveRoom = (kicked = false) => {
             if (!kicked && currentRoomCode && currentUser && roomData && ['lobby', 'ended'].includes(roomData.status)) {
                 deleteDoc(playerRef(currentRoomCode, currentUser.uid)).catch(() => {});
                 deleteDoc(secretRef(currentRoomCode, currentUser.uid)).catch(() => {});
+            }
+            if (!kicked && isHost && currentRoomCode && roomData && ['lobby', 'ended'].includes(roomData.status)) {
+                deleteDoc(roomRef(currentRoomCode)).catch(() => {});
             }
             if (unsubscribeRoom) unsubscribeRoom();
             if (unsubscribePlayers) unsubscribePlayers();
