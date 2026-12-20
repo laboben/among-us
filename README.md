@@ -33,6 +33,7 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 | **Sabotage** | Compte à rebours, réparation par 2 joueurs ou par 2 **panneaux QR A et B** |
 | **Réunions** | Signaler un corps, réunions d'urgence limitées, phase de discussion avant vote, chat, votes anonymes ou publics |
 | **Fin de partie** | Révélation des rôles, statistiques (missions, éliminations, ordre, réunions) |
+| **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 13 mini-jeux sans validation |
 | **Confort** | Mode spectateur, mode daltonien, page de règles, écran maintenu allumé, vibrations |
 
 ## ⚙️ Réglages du MJ (dans le lobby)
