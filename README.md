@@ -28,12 +28,17 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 |---|---|
 | **Salle** | Code, QR code d'invitation, lien, reprise de session après rechargement |
 | **Rôles** | Équipier, Imposteur, et en option 🛠️ Ingénieur, 🔎 Détective, 🛡️ Ange gardien |
-| **Missions** | QR codes imprimables, saisie manuelle, NFC, zones (`@Salon`), 13 mini-jeux plein écran déclenchés par le scan du QR/NFC de la mission (menu déroulant `#code` dans le lobby) |
+| **Missions** | QR codes imprimables, saisie manuelle, NFC, zones (`@Salon`), 19 mini-jeux plein écran déclenchés par le scan du QR/NFC de la mission (menu déroulant `#code` dans le lobby) |
 | **Élimination** | Cooldown, bouclier de l'Ange gardien, liste de cibles sans les alliés |
 | **Sabotage** | Compte à rebours, réparation par 2 joueurs ou par 2 **panneaux QR A et B** |
 | **Réunions** | Signaler un corps, réunions d'urgence limitées, phase de discussion avant vote, chat, votes anonymes ou publics |
 | **Fin de partie** | Révélation des rôles, statistiques (missions, éliminations, ordre, réunions) |
-| **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 13 mini-jeux sans validation |
+| **Langues** | Français et anglais (bouton 🌐 dans l'en-tête, détection automatique) |
+| **Historique** | Bouton 📊 : parties jouées, taux de victoire par rôle, missions, éliminations |
+| **Sons** | Sons et vibrations pour les éliminations, sabotages, réunions, votes, victoire (bouton 📳 pour les vibrations) |
+| **Caméras** | Mission `#camera` : affiche qui a scanné quoi dans les 3 dernières minutes (avec 30 s de délai) |
+| **Continuité** | Si le MJ se déconnecte, un autre joueur reprend automatiquement le rôle |
+| **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 19 mini-jeux sans validation |
 | **Confort** | Mode spectateur, mode daltonien, page de règles, écran maintenu allumé, vibrations |
 
 ## ⚙️ Réglages du MJ (dans le lobby)
@@ -106,7 +111,8 @@ En cas de message « permission denied » dans la console du navigateur, vérifi
 ## ⚠️ Limites connues
 
 - Le MJ est aussi joueur et lit tous les secrets (il connaît les rôles) : c'est un arbitre, pas un joueur « à l'aveugle ».
-- Le MJ doit rester connecté : c'est son téléphone qui constate la fin des sabotages et résout certaines actions (enquête du Détective).
+- Le MJ doit rester connecté : son téléphone constate la fin des sabotages et résout certaines actions (enquête du Détective). S'il disparaît plus d'une minute, un autre joueur connecté reprend le rôle de MJ automatiquement.
+- La traduction anglaise couvre l'interface et les messages ; les noms de missions, pseudos et questions saisis par le MJ ne sont pas traduits.
 - Ce n'est pas un jeu anti-triche : un joueur motivé qui ouvre les outils de développement peut contourner les mini-jeux ou le compteur de réunions d'urgence.
 - Le cooldown de kill (30 s) et celui du sabotage (45 s) sont des constantes en haut du code JavaScript (`KILL_CD`, `SAB_CD`).
 

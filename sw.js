@@ -1,4 +1,4 @@
-const V = 'amongirl-v2';
+const V = 'amongirl-v3';
 const CDN = ['cdnjs.cloudflare.com', 'unpkg.com', 'www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
