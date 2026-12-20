@@ -28,7 +28,7 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 |---|---|
 | **Salle** | Code, QR code d'invitation, lien, reprise de session après rechargement |
 | **Rôles** | Équipier, Imposteur, et en option 🛠️ Ingénieur, 🔎 Détective, 🛡️ Ange gardien |
-| **Missions** | QR codes imprimables, saisie manuelle, NFC, zones (`@Salon`), mini-jeux sur téléphone (`#simon`, `#quiz`, `#calcul`) |
+| **Missions** | QR codes imprimables, saisie manuelle, NFC, zones (`@Salon`), 13 mini-jeux plein écran déclenchés par le scan du QR/NFC de la mission (menu déroulant `#code` dans le lobby) |
 | **Élimination** | Cooldown, bouclier de l'Ange gardien, liste de cibles sans les alliés |
 | **Sabotage** | Compte à rebours, réparation par 2 joueurs ou par 2 **panneaux QR A et B** |
 | **Réunions** | Signaler un corps, réunions d'urgence limitées, phase de discussion avant vote, chat, votes anonymes ou publics |
@@ -42,7 +42,7 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 - Chat de réunion activé ou non
 - Rôles spéciaux (Ingénieur, Détective, Ange gardien)
 - Réparation du sabotage par panneaux QR (A et B), **délai max entre les deux scans**, **durée du sabotage**
-- Catalogue de missions : ajoute des missions avec la syntaxe `Titre @Zone` (ex. `10 pompes @Salon`) ou `Titre #quiz` pour un mini-jeu
+- Catalogue de missions : ajoute des missions avec la syntaxe `Titre @Zone` (ex. `10 pompes @Salon`) ou choisis un mini-jeu dans le menu déroulant (ex. `Câbles #cables`)
 - Bouton **🖨️ Planche de QR codes** : imprime les missions et les deux panneaux du sabotage
 
 ---
