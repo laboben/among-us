@@ -38,6 +38,13 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 | **Sons** | Sons et vibrations pour les éliminations, sabotages, réunions, votes, victoire (bouton 📳 pour les vibrations) |
 | **Caméras** | Mission `#camera` : affiche qui a scanné quoi dans les 3 dernières minutes (avec 30 s de délai) |
 | **Continuité** | Si le MJ se déconnecte, un autre joueur reprend automatiquement le rôle |
+| **Préréglages** | Rapide 15 min, Soirée, Enfants : remplissent tous les réglages en un clic |
+| **MJ arbitre** | Option : le MJ ne joue pas, il suit la partie sur un tableau de bord privé (rôles, progression) |
+| **Écran central** | Lien `?tv=CODE` à ouvrir sur une tablette/TV : progression, alertes, réunions, sons, sans info secrète |
+| **Sabotages** | Panne électrique (2 panneaux QR), lumières coupées, communications coupées, portes verrouillées |
+| **NFC** | Écriture des badges directement depuis l'app (Android/Chrome) |
+| **Classement** | Code de groupe : classement des victoires entre amis, sur plusieurs soirées (bouton 🏆) |
+| **Récap** | Image de fin de partie à partager (bouton 📸) |
 | **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 19 mini-jeux sans validation |
 | **Confort** | Mode spectateur, mode daltonien, page de règles, écran maintenu allumé, vibrations |
 
