@@ -45,6 +45,15 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 | **NFC** | Écriture des badges directement depuis l'app (Android/Chrome) |
 | **Classement** | Code de groupe : classement des victoires entre amis, sur plusieurs soirées (bouton 🏆) |
 | **Récap** | Image de fin de partie à partager (bouton 📸) |
+| **Pause** | Le MJ gèle tous les chronos (menu ⋯ ou bouton de l'écran de pause) ; la reprise décale les minuteurs |
+| **Difficulté** | Facile / Normale / Difficile pour tous les mini-jeux |
+| **Fantômes actifs** | Les éliminés peuvent hanter un joueur ou faire une mission de fantôme (+ progression, plafonnée à 20 %) |
+| **Manches** | Série de 1, 3 ou 5 manches avec scores cumulés et vainqueur de la série |
+| **Voix** | L'écran central annonce réunions, sabotages, éjections et victoire à voix haute |
+| **Thèmes** | Espace, Manoir hanté, Château (fonds et teintes, réglés par le MJ pour tous) |
+| **Succès** | 11 badges débloqués selon ton historique (bouton 📊) |
+| **Salle** | Verrouillage de la salle et nombre maximal de joueurs |
+| **Réseau** | Bandeau « connexion perdue » et alerte « nouvelle version disponible » (fichier `version.json`) |
 | **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 19 mini-jeux sans validation |
 | **Confort** | Mode spectateur, mode daltonien, page de règles, écran maintenu allumé, vibrations |
 
@@ -102,6 +111,7 @@ among-us/
 ├── index.html              # l'application complète (HTML + CSS compilé + JS)
 ├── manifest.webmanifest    # installation sur l'écran d'accueil
 ├── sw.js                   # service worker (cache des bibliothèques)
+├── version.json            # numéro de version (alerte de mise à jour)
 ├── icon-192.png
 ├── icon-512.png
 └── README.md
@@ -125,7 +135,7 @@ En cas de message « permission denied » dans la console du navigateur, vérifi
 
 ## 🔄 Mettre à jour l'app
 
-Remplace `index.html` sur GitHub. Si l'ancienne version reste affichée, recharge sans cache ou vide les données du site (service worker).
+Remplace `index.html` **et `version.json`** sur GitHub (la version écrite dans `version.json` doit correspondre à `APP_VERSION` en haut du JavaScript : c'est ce qui déclenche l'alerte « nouvelle version disponible » chez les joueurs). Si l'ancienne version reste affichée, recharge sans cache ou vide les données du site (service worker).
 
 ## 📜 Licence
 
