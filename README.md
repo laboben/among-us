@@ -60,6 +60,7 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 | **Test du téléphone** | Vérifie mouvement, caméra, NFC, connexion, son, vibration ; le MJ voit les problèmes dans le lobby |
 | **Contraste élevé** | Fond noir, textes renforcés, gros boutons, pour jouer en plein soleil (menu ⋯ → 🔆) |
 | **Tournoi** | Classement par points, général et par soirée, avec plusieurs groupes mémorisés |
+| **MJ sur ordinateur** | Raccourcis clavier (P pause, V clôturer le vote, T écran central, C copier le lien, F plein écran, ? aide), tableau de bord arbitre en deux colonnes, bouton Lancer toujours visible, alerte si l'onglet passe en arrière-plan ; sans effet sur téléphone |
 | **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 19 mini-jeux sans validation |
 | **Confort** | Mode spectateur, mode daltonien, page de règles, écran maintenu allumé, vibrations |
 
