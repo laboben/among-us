@@ -54,6 +54,12 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 | **Succès** | 11 badges débloqués selon ton historique (bouton 📊) |
 | **Salle** | Verrouillage de la salle et nombre maximal de joueurs |
 | **Réseau** | Bandeau « connexion perdue » et alerte « nouvelle version disponible » (fichier `version.json`) |
+| **Profil** | Pseudo, avatar et couleur favorite mémorisés sur l'appareil (menu ⋯ → 👤) |
+| **Scénarios** | Le MJ enregistre/charge des ensembles réglages + missions + plan sous un nom (« Maison de campagne »…) |
+| **Plan** | Plan de la maison dessiné par le MJ, affiché sur l'écran central avec les zones verrouillées en rouge (désactivable) |
+| **Test du téléphone** | Vérifie mouvement, caméra, NFC, connexion, son, vibration ; le MJ voit les problèmes dans le lobby |
+| **Contraste élevé** | Fond noir, textes renforcés, gros boutons, pour jouer en plein soleil (menu ⋯ → 🔆) |
+| **Tournoi** | Classement par points, général et par soirée, avec plusieurs groupes mémorisés |
 | **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 19 mini-jeux sans validation |
 | **Confort** | Mode spectateur, mode daltonien, page de règles, écran maintenu allumé, vibrations |
 
