@@ -64,6 +64,12 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 | **Appel des joueurs** | Avant le débat, chacun confirme « Je suis là » ; le chrono du débat et du vote démarre quand tout le monde est présent (ou après le délai réglé) |
 | **Missions prêtes** | Listes Enfants, Rapide et Soirée + bibliothèque de ~50 missions et mini-jeux, proposées aussi avec chaque préréglage |
 | **Plan** | Suppression d'une zone (✕) directement dans l'éditeur |
+| **Chronologie** | Frise de fin de partie : réunions, sabotages, éliminations, événements, avec l'heure de chaque moment |
+| **Événements surprise** | Option : double points (90 s), statue (15 s), zone interdite (60 s), chasse ouverte (60 s), à intervalle réglable |
+| **Équilibrage** | Conseils selon le nombre de joueurs, les missions, les zones et l'historique du groupe, avec bouton « Appliquer » |
+| **Plan enrichi** | Panneaux A et B et missions placés sur le plan ; l'écran central affiche missions et ✓ par zone |
+| **Journal du MJ** | Fil en direct (scans, éliminations, réunions, sabotages, événements) dans le tableau de bord du MJ arbitre |
+| **Tutoriel** | Parcours guidé de 5 étapes, proposé aux nouveaux joueurs (désactivable par le MJ) |
 | **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 24 mini-jeux sans validation |
 | **Confort** | Mode spectateur, mode daltonien, page de règles, écran maintenu allumé, vibrations |
 

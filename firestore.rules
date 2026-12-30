@@ -26,7 +26,7 @@ service cloud.firestore {
           || request.resource.data.diff(resource.data).affectedKeys().hasOnly(
                ['votes','sabotageActive','sabotageStart','sabotageFixers','lastSabotage',
                 'unreportedBodies','status','meetingCaller','meetingKind','meetingStart',
-                'meetingDuration','meetingId','lastMeetingEnd','log','shield','sabotageKind','sabotageZone','haunt','ghostBonus','meetingPhase','gatherStart','present'])
+                'meetingDuration','meetingId','lastMeetingEnd','log','shield','sabotageKind','sabotageZone','haunt','ghostBonus','meetingPhase','gatherStart','present','eventBonus','taskProgress'])
           // reprise du rôle de MJ par un joueur de la salle quand le MJ a disparu
           || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hostId'])
               && request.resource.data.hostId == request.auth.uid
