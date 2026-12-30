@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Historique personnel de chaque joueur
+    match /artifacts/{appId}/users/{uid}/games/{id} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /artifacts/{appId}/public/data {
+
+      function signedIn() { return request.auth != null; }
+      function isHost(code) {
+        return get(/databases/$(db)/documents/artifacts/$(appId)/public/data/rooms/$(code)).data.hostId == request.auth.uid;
+      }
+      // Le MJ est considéré déconnecté si sa présence n'a pas été mise à jour depuis 60 s
+      function hostGone(code) {
+        let hp = /databases/$(db)/documents/artifacts/$(appId)/public/data/$('players_' + code)/$(get(/databases/$(db)/documents/artifacts/$(appId)/public/data/rooms/$(code)).data.hostId);
+        return !exists(hp) || get(hp).data.lastSeen < request.time - duration.value(60, 's');
+      }
+
+      match /rooms/{code} {
+        allow read: if signedIn();
+        allow create: if signedIn() && request.resource.data.hostId == request.auth.uid;
+        allow update: if signedIn() && (resource.data.hostId == request.auth.uid
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+               ['votes','sabotageActive','sabotageStart','sabotageFixers','lastSabotage',
+                'unreportedBodies','status','meetingCaller','meetingKind','meetingStart',
+                'meetingDuration','meetingId','lastMeetingEnd','log','shield','sabotageKind','sabotageZone','haunt','ghostBonus','meetingPhase','gatherStart','present'])
+          // reprise du rôle de MJ par un joueur de la salle quand le MJ a disparu
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hostId'])
+              && request.resource.data.hostId == request.auth.uid
+              && exists(/databases/$(db)/documents/artifacts/$(appId)/public/data/$('players_' + code)/$(request.auth.uid))
+              && hostGone(code)));
+        allow delete: if signedIn() && (resource.data.hostId == request.auth.uid
+          || resource.data.createdAt < request.time.toMillis() - 86400000);
+      }
+
+      match /{col}/{uid} {
+        allow read: if signedIn() && col.matches('players_.*');
+        allow create: if signedIn() && col.matches('players_.*') && request.auth.uid == uid
+          && get(/databases/$(db)/documents/artifacts/$(appId)/public/data/rooms/$(col.replace('players_',''))).data.get('locked', false) != true;
+        allow update: if signedIn() && col.matches('players_.*') && (
+             request.auth.uid == uid
+          || isHost(col.replace('players_',''))
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['alive','diedAt']));
+        allow delete: if signedIn() && col.matches('players_.*') && (request.auth.uid == uid || isHost(col.replace('players_','')));
+      }
+
+      match /{col}/{uid} {
+        allow read: if signedIn() && col.matches('secrets_.*')
+          && (request.auth.uid == uid || isHost(col.replace('secrets_','')));
+        allow write: if signedIn() && col.matches('secrets_.*') && (
+             isHost(col.replace('secrets_',''))
+          || (request.auth.uid == uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['completedTasks','lastKillAt','kills','invTarget','abilityUsed'])));
+      }
+
+      // Chat de réunion, journal des déplacements (caméras) et classement de groupe
+      match /{col}/{id} {
+        allow read: if signedIn() && (col.matches('chat_.*') || col.matches('moves_.*') || col.matches('groups_.*'));
+        allow create: if signedIn() && (
+             (col.matches('chat_.*') && request.resource.data.uid == request.auth.uid && request.resource.data.text.size() <= 200)
+          || (col.matches('moves_.*') && request.resource.data.uid == request.auth.uid)
+          || (col.matches('groups_.*') && request.resource.data.uid == request.auth.uid && request.resource.data.name.size() <= 30));
+        allow delete: if signedIn() && (col.matches('chat_.*') || col.matches('moves_.*'))
+          && isHost(col.replace('chat_','').replace('moves_',''));
+      }
+    }
+  }
+}

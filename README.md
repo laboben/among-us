@@ -28,7 +28,7 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 |---|---|
 | **Salle** | Code, QR code d'invitation, lien, reprise de session après rechargement |
 | **Rôles** | Équipier, Imposteur, et en option 🛠️ Ingénieur, 🔎 Détective, 🛡️ Ange gardien |
-| **Missions** | QR codes imprimables, saisie manuelle, NFC, zones (`@Salon`), 19 mini-jeux plein écran déclenchés par le scan du QR/NFC de la mission (menu déroulant `#code` dans le lobby) |
+| **Missions** | QR codes imprimables, saisie manuelle, NFC, zones (`@Salon`), 24 mini-jeux plein écran déclenchés par le scan du QR/NFC de la mission (menu déroulant `#code` dans le lobby) |
 | **Élimination** | Cooldown, bouclier de l'Ange gardien, liste de cibles sans les alliés |
 | **Sabotage** | Compte à rebours, réparation par 2 joueurs ou par 2 **panneaux QR A et B** |
 | **Réunions** | Signaler un corps, réunions d'urgence limitées, phase de discussion avant vote, chat, votes anonymes ou publics |
@@ -61,7 +61,10 @@ Chaque joueur utilise son téléphone : rôle secret, missions à scanner, élim
 | **Contraste élevé** | Fond noir, textes renforcés, gros boutons, pour jouer en plein soleil (menu ⋯ → 🔆) |
 | **Tournoi** | Classement par points, général et par soirée, avec plusieurs groupes mémorisés |
 | **MJ sur ordinateur** | Raccourcis clavier (P pause, V clôturer le vote, T écran central, C copier le lien, F plein écran, ? aide), tableau de bord arbitre en deux colonnes, bouton Lancer toujours visible, alerte si l'onglet passe en arrière-plan ; sans effet sur téléphone |
-| **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 19 mini-jeux sans validation |
+| **Appel des joueurs** | Avant le débat, chacun confirme « Je suis là » ; le chrono du débat et du vote démarre quand tout le monde est présent (ou après le délai réglé) |
+| **Missions prêtes** | Listes Enfants, Rapide et Soirée + bibliothèque de ~50 missions et mini-jeux, proposées aussi avec chaque préréglage |
+| **Plan** | Suppression d'une zone (✕) directement dans l'éditeur |
+| **Test** | Bouton 🎮 de l'en-tête (réservé au MJ) : essaie les 24 mini-jeux sans validation |
 | **Confort** | Mode spectateur, mode daltonien, page de règles, écran maintenu allumé, vibrations |
 
 ## ⚙️ Réglages du MJ (dans le lobby)
