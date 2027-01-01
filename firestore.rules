@@ -12,7 +12,7 @@ service cloud.firestore {
       function signedIn() { return request.auth != null; }
       // Un utilisateur ne peut agir sur une salle que s'il en est membre.
       function isMember(code) {
-        return signedIn() && exists(/databases/$(db)/documents/artifacts/$(appId)/public/data/$(('players_' + code))/$(request.auth.uid));
+        return signedIn() && exists(/databases/$(db)/documents/artifacts/$(appId)/public/data/$('players_' + code)/$(request.auth.uid));
       }
       function isHost(code) {
         return get(/databases/$(db)/documents/artifacts/$(appId)/public/data/rooms/$(code)).data.hostId == request.auth.uid;
