@@ -1,5 +1,5 @@
 /* Among Us IRL — service worker */
-const CACHE_NAME = 'amongirl-shell-2027.01.01-1';
+const CACHE_NAME = 'amongirl-shell-2027.01.01-2';
 const APP_SHELL = ['./', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

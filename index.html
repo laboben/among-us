@@ -589,7 +589,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { 
             getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged,
-            GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword 
+            GoogleAuthProvider, signInWithPopup, linkWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword 
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { 
             getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, 
@@ -795,12 +795,28 @@
         window.hostLoginGoogle = async () => {
             try {
                 const provider = new GoogleAuthProvider();
-                await signInWithPopup(auth, provider);
-                currentUser = auth.currentUser;
+                const user = auth.currentUser;
+                // Associer Google au compte actuel conserve son UID Firebase
+                // et donc les documents Firestore déjà liés à ce joueur/MJ.
+                const credential = user
+                    ? await linkWithPopup(user, provider)
+                    : await signInWithPopup(auth, provider);
+                currentUser = credential.user || auth.currentUser;
                 window.closeModal('modal-host-auth');
                 await createRoomAsHost();
             } catch (e) {
-                showToast('Connexion Google indisponible ici. Utilisez l’accès rapide.');
+                console.error('Google authentication error:', e);
+                if (e.code === 'auth/credential-already-in-use' ||
+                    e.code === 'auth/email-already-in-use' ||
+                    e.code === 'auth/account-exists-with-different-credential') {
+                    showToast('Ce compte Google est déjà associé à un autre compte Among Us IRL. Votre session actuelle est conservée.');
+                } else if (e.code === 'auth/popup-closed-by-user') {
+                    showToast('Connexion Google annulée. Votre session actuelle est conservée.');
+                } else if (e.code === 'auth/popup-blocked') {
+                    showToast('Fenêtre Google bloquée par le navigateur. Autorisez les fenêtres pop-up puis réessayez.');
+                } else {
+                    showToast('Connexion Google impossible. Votre session actuelle est conservée.');
+                }
             }
         };
 
@@ -3004,7 +3020,7 @@
         // =========================================================
         // 12. PAUSE, DIFFICULTÉ, FANTÔMES, MANCHES, VOIX, SUCCÈS, VERROU, CONNEXION
         // =========================================================
-        const APP_VERSION = '2027.01.01-1';
+        const APP_VERSION = '2027.01.01-2';
         const DF = () => ({ easy: 0, normal: 1, hard: 2 }[cfg().difficulty || 'normal'] ?? 1);
         const pick = (e, n, h) => [e, n, h][DF()];
         const effDone = (d, t) => Math.min(t, d + Math.min(roomData?.ghostBonus || 0, Math.floor(t * 0.2)) + Math.min(roomData?.eventBonus || 0, Math.floor(t * 0.2)));
