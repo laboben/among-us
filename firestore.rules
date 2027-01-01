@@ -10,6 +10,10 @@ service cloud.firestore {
     match /artifacts/{appId}/public/data {
 
       function signedIn() { return request.auth != null; }
+      // Un utilisateur ne peut agir sur une salle que s'il en est membre.
+      function isMember(code) {
+        return signedIn() && exists(/databases/$(db)/documents/artifacts/$(appId)/public/data/$(('players_' + code))/$(request.auth.uid));
+      }
       function isHost(code) {
         return get(/databases/$(db)/documents/artifacts/$(appId)/public/data/rooms/$(code)).data.hostId == request.auth.uid;
       }
@@ -23,14 +27,15 @@ service cloud.firestore {
         allow read: if signedIn();
         allow create: if signedIn() && request.resource.data.hostId == request.auth.uid;
         allow update: if signedIn() && (resource.data.hostId == request.auth.uid
-          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          // Les modifications de jeu sont réservées aux joueurs effectivement inscrits dans cette salle.
+          || (isMember(code) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
                ['votes','sabotageActive','sabotageStart','sabotageFixers','lastSabotage',
                 'unreportedBodies','status','meetingCaller','meetingKind','meetingStart',
-                'meetingDuration','meetingId','lastMeetingEnd','log','shield','sabotageKind','sabotageZone','haunt','ghostBonus','meetingPhase','gatherStart','present','eventBonus','taskProgress'])
+                'meetingDuration','meetingId','lastMeetingEnd','log','shield','sabotageKind','sabotageZone','haunt','ghostBonus','meetingPhase','gatherStart','present','eventBonus','taskProgress']))
           // reprise du rôle de MJ par un joueur de la salle quand le MJ a disparu
-          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hostId'])
+          || (isMember(code)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hostId'])
               && request.resource.data.hostId == request.auth.uid
-              && exists(/databases/$(db)/documents/artifacts/$(appId)/public/data/$('players_' + code)/$(request.auth.uid))
               && hostGone(code)));
         allow delete: if signedIn() && (resource.data.hostId == request.auth.uid
           || resource.data.createdAt < request.time.toMillis() - 86400000);
@@ -43,7 +48,8 @@ service cloud.firestore {
         allow update: if signedIn() && col.matches('players_.*') && (
              request.auth.uid == uid
           || isHost(col.replace('players_',''))
-          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['alive','diedAt']));
+          || (isMember(col.replace('players_',''))
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['alive','diedAt'])));
         allow delete: if signedIn() && col.matches('players_.*') && (request.auth.uid == uid || isHost(col.replace('players_','')));
       }
 
