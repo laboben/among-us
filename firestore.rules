@@ -22,6 +22,30 @@ service cloud.firestore {
         return /databases/$(db)/documents/artifacts/$(appId)/public/data/$(('players_' + code))/$(uid);
       }
 
+      function secretPath(code, uid) {
+        return /databases/$(db)/documents/artifacts/$(appId)/public/data/$(('secrets_' + code))/$(uid);
+      }
+
+      function canImpostorKill(code, targetUid) {
+        let actorSecret = secretPath(code, request.auth.uid);
+        let targetSecret = secretPath(code, targetUid);
+        let actorPlayer = playerPath(code, request.auth.uid);
+        let targetPlayer = playerPath(code, targetUid);
+        return signedIn()
+          && request.auth.uid != targetUid
+          && roomExists(code)
+          && get(roomPath(code)).data.status == 'playing'
+          && exists(actorPlayer)
+          && get(actorPlayer).data.alive == true
+          && exists(actorSecret)
+          && get(actorSecret).data.role == 'impostor'
+          && exists(targetPlayer)
+          && get(targetPlayer).data.alive == true
+          && exists(targetSecret)
+          && get(targetSecret).data.role != 'impostor'
+          && getAfter(actorSecret).data.lastKillAt == request.time;
+      }
+
       function roomExists(code) {
         return exists(roomPath(code));
       }
@@ -148,6 +172,13 @@ service cloud.firestore {
           // Le MJ gère les fiches des joueurs (élimination, état, etc.).
           || (collectionName.matches('players_.*')
             && isHost(codeFromCollection()))
+          // Un Imposteur vivant peut éliminer une cible vivante, uniquement
+          // si son propre document secret est mis à jour dans le même batch.
+          || (collectionName.matches('players_.*')
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['alive', 'diedAt'])
+            && request.resource.data.alive == false
+            && request.resource.data.diedAt == request.time
+            && canImpostorKill(codeFromCollection(), documentId))
           // Chaque joueur ne modifie que ses propres données secrètes autorisées.
           || (collectionName.matches('secrets_.*')
             && request.auth.uid == documentId

@@ -1591,6 +1591,7 @@
         };
 
         window.resolveMeetingVotes = async () => {
+            if (!isHost || !currentRoomCode) return;
             clearInterval(meetingInterval);
             if (resolving) return;
             resolving = true;
@@ -1640,6 +1641,7 @@
         }
 
         window.hostEndGame = async (winner, reason = '') => {
+            if (!isHost || !currentRoomCode || roomData?.status === 'ended') return;
             await updateDoc(roomRef(currentRoomCode), {
                 status: 'ended',
                 ...seriesUpdate(winner),
@@ -3020,7 +3022,7 @@
         // =========================================================
         // 12. PAUSE, DIFFICULTÉ, FANTÔMES, MANCHES, VOIX, SUCCÈS, VERROU, CONNEXION
         // =========================================================
-        const APP_VERSION = '2027.01.01-2';
+        const APP_VERSION = '2027.01.01-3';
         const DF = () => ({ easy: 0, normal: 1, hard: 2 }[cfg().difficulty || 'normal'] ?? 1);
         const pick = (e, n, h) => [e, n, h][DF()];
         const effDone = (d, t) => Math.min(t, d + Math.min(roomData?.ghostBonus || 0, Math.floor(t * 0.2)) + Math.min(roomData?.eventBonus || 0, Math.floor(t * 0.2)));
