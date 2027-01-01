@@ -6,172 +6,172 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function roomPath(code) {
-      return /databases/$(db)/documents/artifacts/$(appId)/public/data/rooms/$(code);
-    }
-
-    function playerPath(code, uid) {
-      return /databases/$(db)/documents/artifacts/$(appId)/public/data/$(('players_' + code))/$(uid);
-    }
-
-    function roomExists(code) {
-      return exists(roomPath(code));
-    }
-
-    function isMember(code) {
-      return signedIn() && exists(playerPath(code, request.auth.uid));
-    }
-
-    function isHost(code) {
-      return signedIn()
-        && roomExists(code)
-        && get(roomPath(code)).data.hostId == request.auth.uid;
-    }
-
-    function hostGone(code) {
-      let hostId = get(roomPath(code)).data.hostId;
-      let hostPlayer = playerPath(code, hostId);
-      return !exists(hostPlayer)
-        || !('lastSeen' in get(hostPlayer).data)
-        || get(hostPlayer).data.lastSeen < request.time - duration.value(60, 's');
-    }
-
     // Historique personnel : chaque utilisateur ne peut accéder qu'à son historique.
     match /artifacts/{appId}/users/{uid}/games/{gameId} {
       allow read, create, update, delete: if signedIn() && request.auth.uid == uid;
     }
 
-    match /artifacts/{appId}/public/data/rooms/{code} {
-      // La lecture des salles est nécessaire pour rejoindre une partie avec un code.
-      allow read: if signedIn();
+    // Toutes les données d'une partie sont regroupées sous ce chemin.
+    match /artifacts/{appId}/public/data {
 
-      allow create: if signedIn()
-        && request.resource.data.hostId == request.auth.uid;
-
-      allow update: if signedIn() && (
-        // Le MJ conserve la gestion complète de sa salle.
-        resource.data.hostId == request.auth.uid
-
-        // Actions de jeu autorisées aux joueurs inscrits.
-        || (isMember(code)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'votes',
-            'sabotageActive',
-            'sabotageStart',
-            'sabotageFixers',
-            'lastSabotage',
-            'unreportedBodies',
-            'status',
-            'meetingCaller',
-            'meetingKind',
-            'meetingStart',
-            'meetingDuration',
-            'meetingId',
-            'lastMeetingEnd',
-            'log',
-            'shield',
-            'sabotageKind',
-            'sabotageZone',
-            'haunt',
-            'ghostBonus',
-            'meetingPhase',
-            'gatherStart',
-            'present',
-            'eventBonus',
-            'taskProgress'
-          ]))
-
-        // Reprise du rôle de MJ par un membre lorsque le MJ est absent.
-        || (isMember(code)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hostId'])
-          && request.resource.data.hostId == request.auth.uid
-          && hostGone(code))
-      );
-
-      allow delete: if signedIn() && (
-        resource.data.hostId == request.auth.uid
-        || (resource.data.createdAt is int
-          && resource.data.createdAt < request.time.toMillis() - 86400000)
-      );
-    }
-
-    // Documents joueurs, secrets, chat, déplacements et classement.
-    match /artifacts/{appId}/public/data/{collectionName}/{documentId} {
-
-      function codeFromCollection() {
-        return collectionName.split('_')[1];
+      function roomPath(code) {
+        return /databases/$(db)/documents/artifacts/$(appId)/public/data/rooms/$(code);
       }
 
-      allow read: if signedIn() && (
-        collectionName.matches('players_.*')
-        || (collectionName.matches('secrets_.*')
-          && (request.auth.uid == documentId || isHost(codeFromCollection())))
-        || ((collectionName.matches('chat_.*') || collectionName.matches('moves_.*'))
-          && isMember(codeFromCollection()))
-        || collectionName.matches('groups_.*')
-      );
+      function playerPath(code, uid) {
+        return /databases/$(db)/documents/artifacts/$(appId)/public/data/$(('players_' + code))/$(uid);
+      }
 
-      // Inscription : un utilisateur ne peut créer que son propre document joueur,
-      // dans une salle existante qui n'est pas verrouillée.
-      allow create: if signedIn() && (
-        (collectionName.matches('players_.*')
-          && request.auth.uid == documentId
-          && roomExists(codeFromCollection())
-          && get(roomPath(codeFromCollection())).data.get('locked', false) != true)
-        // Seul le MJ attribue les rôles et crée les documents secrets.
-        || (collectionName.matches('secrets_.*')
-          && isHost(codeFromCollection()))
-        // Un joueur ne peut publier que ses propres messages.
-        || (collectionName.matches('chat_.*')
-          && isMember(codeFromCollection())
-          && request.resource.data.uid == request.auth.uid
-          && request.resource.data.text is string
-          && request.resource.data.text.size() <= 200)
-        || (collectionName.matches('moves_.*')
-          && isMember(codeFromCollection())
-          && request.resource.data.uid == request.auth.uid)
-        || (collectionName.matches('groups_.*')
-          && request.resource.data.uid == request.auth.uid
-          && request.resource.data.name is string
-          && request.resource.data.name.size() <= 30)
-      );
+      function roomExists(code) {
+        return exists(roomPath(code));
+      }
 
-      allow update: if signedIn() && (
-        // Un joueur peut mettre à jour uniquement les champs fonctionnels de sa fiche.
-        (collectionName.matches('players_.*')
-          && request.auth.uid == documentId
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'lastSeen',
-            'meetingsUsed',
-            'ghostDone',
-            'diag'
-          ]))
-        // Le MJ gère les fiches des joueurs (élimination, état, etc.).
-        || (collectionName.matches('players_.*')
-          && isHost(codeFromCollection()))
-        // Chaque joueur ne modifie que ses propres données secrètes autorisées.
-        || (collectionName.matches('secrets_.*')
-          && request.auth.uid == documentId
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'completedTasks',
-            'lastKillAt',
-            'kills',
-            'invTarget',
-            'abilityUsed',
-            'invResult'
-          ]))
-        || (collectionName.matches('secrets_.*')
-          && isHost(codeFromCollection()))
-      );
+      function isMember(code) {
+        return signedIn() && exists(playerPath(code, request.auth.uid));
+      }
 
-      allow delete: if signedIn() && (
-        (collectionName.matches('players_.*')
-          && (request.auth.uid == documentId || isHost(codeFromCollection())))
-        || (collectionName.matches('secrets_.*')
-          && (request.auth.uid == documentId || isHost(codeFromCollection())))
-        || ((collectionName.matches('chat_.*') || collectionName.matches('moves_.*'))
-          && isHost(codeFromCollection()))
-      );
+      function isHost(code) {
+        return signedIn()
+          && roomExists(code)
+          && get(roomPath(code)).data.hostId == request.auth.uid;
+      }
+
+      function hostGone(code) {
+        let hostId = get(roomPath(code)).data.hostId;
+        let hostPlayer = playerPath(code, hostId);
+        return !exists(hostPlayer)
+          || !('lastSeen' in get(hostPlayer).data)
+          || get(hostPlayer).data.lastSeen < request.time - duration.value(60, 's');
+      }
+
+      match /rooms/{code} {
+        allow read: if signedIn();
+
+        allow create: if signedIn()
+          && request.resource.data.hostId == request.auth.uid;
+
+        allow update: if signedIn() && (
+          // Le MJ conserve la gestion complète de sa salle.
+          resource.data.hostId == request.auth.uid
+
+          // Actions de jeu autorisées aux joueurs inscrits.
+          || (isMember(code)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'votes',
+              'sabotageActive',
+              'sabotageStart',
+              'sabotageFixers',
+              'lastSabotage',
+              'unreportedBodies',
+              'status',
+              'meetingCaller',
+              'meetingKind',
+              'meetingStart',
+              'meetingDuration',
+              'meetingId',
+              'lastMeetingEnd',
+              'log',
+              'shield',
+              'sabotageKind',
+              'sabotageZone',
+              'haunt',
+              'ghostBonus',
+              'meetingPhase',
+              'gatherStart',
+              'present',
+              'eventBonus',
+              'taskProgress'
+            ]))
+
+          // Reprise du rôle de MJ par un membre lorsque le MJ est absent.
+          || (isMember(code)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hostId'])
+            && request.resource.data.hostId == request.auth.uid
+            && hostGone(code))
+        );
+
+        // La suppression d'une salle est réservée au MJ.
+        allow delete: if signedIn() && resource.data.hostId == request.auth.uid;
+      }
+
+      // Documents joueurs, secrets, chat, déplacements et classement.
+      match /{collectionName}/{documentId} {
+
+        function codeFromCollection() {
+          return collectionName.split('_')[1];
+        }
+
+        allow read: if signedIn() && (
+          // La lecture des fiches joueurs permet de rejoindre une salle.
+          collectionName.matches('players_.*')
+          || (collectionName.matches('secrets_.*')
+            && (request.auth.uid == documentId || isHost(codeFromCollection())))
+          || ((collectionName.matches('chat_.*') || collectionName.matches('moves_.*'))
+            && isMember(codeFromCollection()))
+          || collectionName.matches('groups_.*')
+        );
+
+        allow create: if signedIn() && (
+          // Inscription : uniquement son propre document joueur, dans une salle ouverte.
+          (collectionName.matches('players_.*')
+            && request.auth.uid == documentId
+            && roomExists(codeFromCollection())
+            && get(roomPath(codeFromCollection())).data.get('locked', false) != true)
+          // Seul le MJ attribue les rôles et crée les documents secrets.
+          || (collectionName.matches('secrets_.*')
+            && isHost(codeFromCollection()))
+          // Un joueur ne peut publier que ses propres messages.
+          || (collectionName.matches('chat_.*')
+            && isMember(codeFromCollection())
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.text is string
+            && request.resource.data.text.size() <= 200)
+          || (collectionName.matches('moves_.*')
+            && isMember(codeFromCollection())
+            && request.resource.data.uid == request.auth.uid)
+          || (collectionName.matches('groups_.*')
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.name is string
+            && request.resource.data.name.size() <= 30)
+        );
+
+        allow update: if signedIn() && (
+          // Un joueur peut mettre à jour uniquement les champs fonctionnels de sa fiche.
+          (collectionName.matches('players_.*')
+            && request.auth.uid == documentId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'lastSeen',
+              'meetingsUsed',
+              'ghostDone',
+              'diag'
+            ]))
+          // Le MJ gère les fiches des joueurs (élimination, état, etc.).
+          || (collectionName.matches('players_.*')
+            && isHost(codeFromCollection()))
+          // Chaque joueur ne modifie que ses propres données secrètes autorisées.
+          || (collectionName.matches('secrets_.*')
+            && request.auth.uid == documentId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'completedTasks',
+              'lastKillAt',
+              'kills',
+              'invTarget',
+              'abilityUsed',
+              'invResult'
+            ]))
+          || (collectionName.matches('secrets_.*')
+            && isHost(codeFromCollection()))
+        );
+
+        allow delete: if signedIn() && (
+          (collectionName.matches('players_.*')
+            && (request.auth.uid == documentId || isHost(codeFromCollection())))
+          || (collectionName.matches('secrets_.*')
+            && (request.auth.uid == documentId || isHost(codeFromCollection())))
+          || ((collectionName.matches('chat_.*') || collectionName.matches('moves_.*'))
+            && isHost(codeFromCollection()))
+        );
+      }
     }
   }
 }
