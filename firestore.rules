@@ -134,7 +134,24 @@ service cloud.firestore {
           (collectionName.matches('players_.*')
             && request.auth.uid == documentId
             && roomExists(codeFromCollection())
-            && get(roomPath(codeFromCollection())).data.get('locked', false) != true)
+            && get(roomPath(codeFromCollection())).data.status == 'lobby'
+            && get(roomPath(codeFromCollection())).data.get('locked', false) != true
+            // Un joueur ne peut créer que son profil initial, vivant et sans rôle/statistiques.
+            && request.resource.data.keys().hasAll([
+              'uid', 'name', 'color', 'alive', 'taskTotal', 'taskDone', 'lastSeen', 'isHost'
+            ])
+            && request.resource.data.keys().hasOnly([
+              'uid', 'name', 'color', 'alive', 'taskTotal', 'taskDone', 'lastSeen', 'isHost'
+            ])
+            && request.resource.data.uid == documentId
+            && request.resource.data.name is string
+            && request.resource.data.name.size() <= 30
+            && request.resource.data.color is string
+            && request.resource.data.alive == true
+            && request.resource.data.taskTotal == 0
+            && request.resource.data.taskDone == 0
+            && request.resource.data.lastSeen == request.time
+            && request.resource.data.isHost == (get(roomPath(codeFromCollection())).data.hostId == request.auth.uid))
           || (collectionName.matches('secrets_.*')
             && isHost(codeFromCollection()))
           || (collectionName.matches('chat_.*')
@@ -152,12 +169,27 @@ service cloud.firestore {
         );
 
         allow update: if signedIn() && (
-          // Champs ordinaires de présence et de suivi, jamais les rôles/statistiques.
+          // Présence : seul le joueur concerné peut actualiser son heartbeat serveur.
           (collectionName.matches('players_.*')
             && request.auth.uid == documentId
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'lastSeen', 'meetingsUsed', 'ghostDone', 'diag'
-            ]))
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeen'])
+            && request.resource.data.lastSeen == request.time)
+          // Réunion d'urgence : compteur strictement incrémental.
+          || (collectionName.matches('players_.*')
+            && request.auth.uid == documentId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['meetingsUsed'])
+            && request.resource.data.meetingsUsed == resource.data.get('meetingsUsed', 0) + 1)
+          // Missions de fantôme : uniquement mort, et deux au maximum.
+          || (collectionName.matches('players_.*')
+            && request.auth.uid == documentId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ghostDone'])
+            && resource.data.alive == false
+            && resource.data.get('ghostDone', 0) < 2
+            && request.resource.data.ghostDone == resource.data.get('ghostDone', 0) + 1)
+          // Diagnostic technique : données non sensibles, modifiables par leur propriétaire.
+          || (collectionName.matches('players_.*')
+            && request.auth.uid == documentId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['diag']))
           // Validation de mission : taskDone doit être lié au secret mis à jour
           // dans le même batch et ne peut augmenter que d'une unité.
           || (collectionName.matches('players_.*')
