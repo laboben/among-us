@@ -46,6 +46,22 @@ service cloud.firestore {
           && getAfter(actorSecret).data.lastKillAt == request.time;
       }
 
+      // Une mission ne peut être ajoutée qu'une fois, si elle figure dans
+      // la liste attribuée au joueur. Le lot doit aussi incrémenter taskDone.
+      function validTaskCompletion(code, uid) {
+        let secret = secretPath(code, uid);
+        let player = playerPath(code, uid);
+        return exists(secret)
+          && exists(player)
+          && get(secret).data.role == 'crewmate'
+          && get(player).data.alive == true
+          && getAfter(secret).data.completedTasks is list
+          && getAfter(secret).data.completedTasks.size() == get(secret).data.completedTasks.size() + 1
+          && getAfter(secret).data.completedTasks.hasAll(get(secret).data.completedTasks)
+          && getAfter(secret).data.tasks.hasAll(getAfter(secret).data.completedTasks)
+          && getAfter(player).data.taskDone == get(player).data.taskDone + 1;
+      }
+
       function roomExists(code) {
         return exists(roomPath(code));
       }
@@ -75,50 +91,30 @@ service cloud.firestore {
           && request.resource.data.hostId == request.auth.uid;
 
         allow update: if signedIn() && (
-          // Le MJ conserve la gestion complète de sa salle.
           resource.data.hostId == request.auth.uid
-
-          // Actions de jeu autorisées aux joueurs inscrits.
           || (isMember(code)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'votes',
-              'sabotageActive',
-              'sabotageStart',
-              'sabotageFixers',
-              'lastSabotage',
-              'unreportedBodies',
-              'status',
-              'meetingCaller',
-              'meetingKind',
-              'meetingStart',
-              'meetingDuration',
-              'meetingId',
-              'lastMeetingEnd',
-              'log',
-              'shield',
-              'sabotageKind',
-              'sabotageZone',
-              'haunt',
-              'ghostBonus',
-              'meetingPhase',
-              'gatherStart',
-              'present',
-              'eventBonus',
-              'taskProgress'
+              'votes', 'sabotageActive', 'sabotageStart', 'sabotageFixers',
+              'lastSabotage', 'unreportedBodies', 'status', 'meetingCaller',
+              'meetingKind', 'meetingStart', 'meetingDuration', 'meetingId',
+              'lastMeetingEnd', 'log', 'shield', 'sabotageKind', 'sabotageZone',
+              'haunt', 'ghostBonus', 'meetingPhase', 'gatherStart', 'present',
+              'eventBonus'
             ]))
-
-          // Reprise du rôle de MJ par un membre lorsque le MJ est absent.
+          // La progression commune ne peut changer que dans le même lot
+          // qu'une validation de mission personnelle valide.
+          || (isMember(code)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['taskProgress'])
+            && validTaskCompletion(code, request.auth.uid))
           || (isMember(code)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hostId'])
             && request.resource.data.hostId == request.auth.uid
             && hostGone(code))
         );
 
-        // La suppression d'une salle est réservée au MJ.
         allow delete: if signedIn() && resource.data.hostId == request.auth.uid;
       }
 
-      // Documents joueurs, secrets, chat, déplacements et classement.
       match /{collectionName}/{documentId} {
 
         function codeFromCollection() {
@@ -126,7 +122,6 @@ service cloud.firestore {
         }
 
         allow read: if signedIn() && (
-          // La lecture des fiches joueurs permet de rejoindre une salle.
           collectionName.matches('players_.*')
           || (collectionName.matches('secrets_.*')
             && (request.auth.uid == documentId || isHost(codeFromCollection())))
@@ -136,15 +131,12 @@ service cloud.firestore {
         );
 
         allow create: if signedIn() && (
-          // Inscription : uniquement son propre document joueur, dans une salle ouverte.
           (collectionName.matches('players_.*')
             && request.auth.uid == documentId
             && roomExists(codeFromCollection())
             && get(roomPath(codeFromCollection())).data.get('locked', false) != true)
-          // Seul le MJ attribue les rôles et crée les documents secrets.
           || (collectionName.matches('secrets_.*')
             && isHost(codeFromCollection()))
-          // Un joueur ne peut publier que ses propres messages.
           || (collectionName.matches('chat_.*')
             && isMember(codeFromCollection())
             && request.resource.data.uid == request.auth.uid
@@ -160,36 +152,41 @@ service cloud.firestore {
         );
 
         allow update: if signedIn() && (
-          // Un joueur peut mettre à jour uniquement les champs fonctionnels de sa fiche.
+          // Champs ordinaires de présence et de suivi, jamais les rôles/statistiques.
           (collectionName.matches('players_.*')
             && request.auth.uid == documentId
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'lastSeen',
-              'meetingsUsed',
-              'ghostDone',
-              'diag'
+              'lastSeen', 'meetingsUsed', 'ghostDone', 'diag'
             ]))
-          // Le MJ gère les fiches des joueurs (élimination, état, etc.).
+          // Validation de mission : taskDone doit être lié au secret mis à jour
+          // dans le même batch et ne peut augmenter que d'une unité.
+          || (collectionName.matches('players_.*')
+            && request.auth.uid == documentId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['taskDone'])
+            && request.resource.data.taskDone == resource.data.taskDone + 1
+            && validTaskCompletion(codeFromCollection(), request.auth.uid))
           || (collectionName.matches('players_.*')
             && isHost(codeFromCollection()))
-          // Un Imposteur vivant peut éliminer une cible vivante, uniquement
-          // si son propre document secret est mis à jour dans le même batch.
           || (collectionName.matches('players_.*')
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['alive', 'diedAt'])
             && request.resource.data.alive == false
             && request.resource.data.diedAt == request.time
             && canImpostorKill(codeFromCollection(), documentId))
-          // Chaque joueur ne modifie que ses propres données secrètes autorisées.
+          // On conserve volontairement les champs des pouvoirs spéciaux tels quels.
+          // La liste des champs modifiables n'est pas resserrée dans cette passe.
           || (collectionName.matches('secrets_.*')
             && request.auth.uid == documentId
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'completedTasks',
-              'lastKillAt',
-              'kills',
-              'invTarget',
-              'abilityUsed',
-              'invResult'
-            ]))
+              'completedTasks', 'lastKillAt', 'kills', 'invTarget',
+              'abilityUsed', 'invResult'
+            ])
+            && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['completedTasks'])
+              || (request.resource.data.completedTasks is list
+                && request.resource.data.completedTasks.size() == resource.data.completedTasks.size() + 1
+                && request.resource.data.completedTasks.hasAll(resource.data.completedTasks)
+                && resource.data.tasks.hasAll(request.resource.data.completedTasks)
+                && resource.data.role == 'crewmate'
+                && get(roomPath(codeFromCollection())).data.status == 'playing')))
           || (collectionName.matches('secrets_.*')
             && isHost(codeFromCollection()))
         );
